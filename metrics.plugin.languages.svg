@@ -4,23 +4,23 @@
   <text class="heading" x="8" y="22">25 Languages</text>
   <text class="label" x="8" y="45">Most used languages</text>
   <rect x="10" y="54" width="460" height="8" rx="5" fill="#ebedf0"/>
-  <rect x="10.00" y="54" width="209.92" height="8" fill="#3178c6"/>
-  <rect x="219.92" y="54" width="77.64" height="8" fill="#959da5"/>
-  <rect x="297.57" y="54" width="63.45" height="8" fill="#f05138"/>
-  <rect x="361.01" y="54" width="36.48" height="8" fill="#000080"/>
-  <rect x="397.49" y="54" width="36.28" height="8" fill="#00a2ff"/>
-  <rect x="433.77" y="54" width="10.57" height="8" fill="#e34c26"/>
-  <rect x="444.34" y="54" width="9.70" height="8" fill="#f1e05a"/>
+  <rect x="10.00" y="54" width="209.89" height="8" fill="#3178c6"/>
+  <rect x="219.89" y="54" width="77.63" height="8" fill="#959da5"/>
+  <rect x="297.53" y="54" width="63.50" height="8" fill="#f05138"/>
+  <rect x="361.03" y="54" width="36.47" height="8" fill="#000080"/>
+  <rect x="397.50" y="54" width="36.28" height="8" fill="#00a2ff"/>
+  <rect x="433.78" y="54" width="10.57" height="8" fill="#e34c26"/>
+  <rect x="444.35" y="54" width="9.70" height="8" fill="#f1e05a"/>
   <rect x="454.04" y="54" width="5.30" height="8" fill="#3572a5"/>
   <circle cx="16" cy="80" r="4" fill="#3178c6"/>
   <text class="label" x="28" y="84">TypeScript</text>
-  <text class="detail" x="470" y="84" text-anchor="end">45.64%</text>
+  <text class="detail" x="470" y="84" text-anchor="end">45.63%</text>
   <circle cx="16" cy="104" r="4" fill="#959da5"/>
   <text class="label" x="28" y="108">Rust</text>
   <text class="detail" x="470" y="108" text-anchor="end">16.88%</text>
   <circle cx="16" cy="128" r="4" fill="#f05138"/>
   <text class="label" x="28" y="132">Swift</text>
-  <text class="detail" x="470" y="132" text-anchor="end">13.79%</text>
+  <text class="detail" x="470" y="132" text-anchor="end">13.80%</text>
   <circle cx="16" cy="152" r="4" fill="#000080"/>
   <text class="label" x="28" y="156">Lua</text>
   <text class="detail" x="470" y="156" text-anchor="end">7.93%</text>
