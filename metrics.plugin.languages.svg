@@ -4,26 +4,26 @@
   <text class="heading" x="8" y="22">37 Languages</text>
   <text class="label" x="8" y="45">Most used languages</text>
   <rect x="10" y="54" width="460" height="8" rx="5" fill="#ebedf0"/>
-  <rect x="10.00" y="54" width="366.55" height="8" fill="#3178c6"/>
-  <rect x="376.55" y="54" width="29.29" height="8" fill="#f05138"/>
-  <rect x="405.84" y="54" width="21.90" height="8" fill="#959da5"/>
-  <rect x="427.74" y="54" width="10.06" height="8" fill="#000080"/>
-  <rect x="437.80" y="54" width="10.00" height="8" fill="#00a2ff"/>
-  <rect x="447.80" y="54" width="6.23" height="8" fill="#959da5"/>
-  <rect x="454.03" y="54" width="3.39" height="8" fill="#f1e05a"/>
-  <rect x="457.42" y="54" width="3.25" height="8" fill="#e34c26"/>
+  <rect x="10.00" y="54" width="366.18" height="8" fill="#3178c6"/>
+  <rect x="376.18" y="54" width="29.73" height="8" fill="#f05138"/>
+  <rect x="405.91" y="54" width="21.88" height="8" fill="#959da5"/>
+  <rect x="427.79" y="54" width="10.05" height="8" fill="#000080"/>
+  <rect x="437.83" y="54" width="9.99" height="8" fill="#00a2ff"/>
+  <rect x="447.82" y="54" width="6.22" height="8" fill="#959da5"/>
+  <rect x="454.05" y="54" width="3.39" height="8" fill="#f1e05a"/>
+  <rect x="457.43" y="54" width="3.25" height="8" fill="#e34c26"/>
   <circle cx="16" cy="80" r="4" fill="#3178c6"/>
   <text class="label" x="28" y="84">TypeScript</text>
-  <text class="detail" x="470" y="84" text-anchor="end">79.69%</text>
+  <text class="detail" x="470" y="84" text-anchor="end">79.60%</text>
   <circle cx="16" cy="104" r="4" fill="#f05138"/>
   <text class="label" x="28" y="108">Swift</text>
-  <text class="detail" x="470" y="108" text-anchor="end">6.37%</text>
+  <text class="detail" x="470" y="108" text-anchor="end">6.46%</text>
   <circle cx="16" cy="128" r="4" fill="#959da5"/>
   <text class="label" x="28" y="132">Rust</text>
   <text class="detail" x="470" y="132" text-anchor="end">4.76%</text>
   <circle cx="16" cy="152" r="4" fill="#000080"/>
   <text class="label" x="28" y="156">Lua</text>
-  <text class="detail" x="470" y="156" text-anchor="end">2.19%</text>
+  <text class="detail" x="470" y="156" text-anchor="end">2.18%</text>
   <circle cx="16" cy="176" r="4" fill="#00a2ff"/>
   <text class="label" x="28" y="180">Luau</text>
   <text class="detail" x="470" y="180" text-anchor="end">2.17%</text>
