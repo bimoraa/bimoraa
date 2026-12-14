@@ -4,36 +4,36 @@
   <text class="heading" x="8" y="22">37 Languages</text>
   <text class="label" x="8" y="45">Most used languages</text>
   <rect x="10" y="54" width="460" height="8" rx="5" fill="#ebedf0"/>
-  <rect x="10.00" y="54" width="363.97" height="8" fill="#3178c6"/>
-  <rect x="373.97" y="54" width="32.09" height="8" fill="#f05138"/>
-  <rect x="406.06" y="54" width="21.74" height="8" fill="#959da5"/>
-  <rect x="427.80" y="54" width="9.98" height="8" fill="#000080"/>
-  <rect x="437.79" y="54" width="9.93" height="8" fill="#00a2ff"/>
-  <rect x="447.72" y="54" width="6.18" height="8" fill="#959da5"/>
-  <rect x="453.90" y="54" width="3.37" height="8" fill="#f1e05a"/>
-  <rect x="457.27" y="54" width="3.23" height="8" fill="#e34c26"/>
+  <rect x="10.00" y="54" width="360.52" height="8" fill="#3178c6"/>
+  <rect x="370.52" y="54" width="36.14" height="8" fill="#f05138"/>
+  <rect x="406.66" y="54" width="21.54" height="8" fill="#959da5"/>
+  <rect x="428.19" y="54" width="9.89" height="8" fill="#000080"/>
+  <rect x="438.08" y="54" width="9.84" height="8" fill="#00a2ff"/>
+  <rect x="447.92" y="54" width="6.13" height="8" fill="#959da5"/>
+  <rect x="454.05" y="54" width="3.34" height="8" fill="#f1e05a"/>
+  <rect x="457.38" y="54" width="3.20" height="8" fill="#e34c26"/>
   <circle cx="16" cy="80" r="4" fill="#3178c6"/>
   <text class="label" x="28" y="84">TypeScript</text>
-  <text class="detail" x="470" y="84" text-anchor="end">79.12%</text>
+  <text class="detail" x="470" y="84" text-anchor="end">78.37%</text>
   <circle cx="16" cy="104" r="4" fill="#f05138"/>
   <text class="label" x="28" y="108">Swift</text>
-  <text class="detail" x="470" y="108" text-anchor="end">6.98%</text>
+  <text class="detail" x="470" y="108" text-anchor="end">7.86%</text>
   <circle cx="16" cy="128" r="4" fill="#959da5"/>
   <text class="label" x="28" y="132">Rust</text>
-  <text class="detail" x="470" y="132" text-anchor="end">4.73%</text>
+  <text class="detail" x="470" y="132" text-anchor="end">4.68%</text>
   <circle cx="16" cy="152" r="4" fill="#000080"/>
   <text class="label" x="28" y="156">Lua</text>
-  <text class="detail" x="470" y="156" text-anchor="end">2.17%</text>
+  <text class="detail" x="470" y="156" text-anchor="end">2.15%</text>
   <circle cx="16" cy="176" r="4" fill="#00a2ff"/>
   <text class="label" x="28" y="180">Luau</text>
-  <text class="detail" x="470" y="180" text-anchor="end">2.16%</text>
+  <text class="detail" x="470" y="180" text-anchor="end">2.14%</text>
   <circle cx="16" cy="200" r="4" fill="#959da5"/>
   <text class="label" x="28" y="204">MDX</text>
-  <text class="detail" x="470" y="204" text-anchor="end">1.34%</text>
+  <text class="detail" x="470" y="204" text-anchor="end">1.33%</text>
   <circle cx="16" cy="224" r="4" fill="#f1e05a"/>
   <text class="label" x="28" y="228">JavaScript</text>
   <text class="detail" x="470" y="228" text-anchor="end">0.73%</text>
   <circle cx="16" cy="248" r="4" fill="#e34c26"/>
   <text class="label" x="28" y="252">HTML</text>
-  <text class="detail" x="470" y="252" text-anchor="end">0.70%</text>
+  <text class="detail" x="470" y="252" text-anchor="end">0.69%</text>
 </svg>
