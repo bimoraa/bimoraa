@@ -3,13 +3,17 @@
 </p>
 
 <p align="center">
-  <img src="./metrics.classic.svg" width="400" align="top" alt="GitHub profile statistics" />
-  <img src="./metrics.plugin.isocalendar.fullyear.svg" width="400" align="top" alt="Yearly contributions calendar" />
+  <img src="./metrics.classic.svg" width="336" align="top" alt="GitHub profile statistics" />
+  <img src="./metrics.plugin.isocalendar.fullyear.svg" width="336" align="top" alt="Yearly contributions calendar" />
 </p>
 
 <p align="center">
-  <img src="./metrics.plugin.stars.svg" width="400" align="top" alt="Recently starred repositories" />
-  <img src="./metrics.plugin.languages.svg" width="400" align="top" alt="Most used languages" />
+  <img src="./metrics.plugin.stars.svg" width="336" align="top" alt="Recently starred repositories" />
+  <img src="./metrics.plugin.languages.svg" width="336" align="top" alt="Most used languages" />
+</p>
+
+<p align="center">
+  <img src="./unagi.svg" width="684" alt="UNAGI in chrome Gothic lettering behind a black-and-white portrait" />
 </p>
 
 <p align="center">
