@@ -10,6 +10,11 @@ from xml.etree import ElementTree
 
 profile = Path(__file__).resolve().parents[2] / "profile.svg"
 marker = "<!-- live stats -->"
+weeks_visible = 26
+
+
+def first_monday(today):
+    return today - timedelta(weeks=weeks_visible - 1, days=today.weekday())
 
 
 def query(document, **variables):
@@ -55,17 +60,27 @@ def collect(login, today):
             issueComments { totalCount }
             pullRequests { totalCount }
             contributionsCollection { contributionYears }
+            projects: repositories(first:6, privacy:PUBLIC, isFork:false, isArchived:false,
+                ownerAffiliations:[OWNER], orderBy:{field:PUSHED_AT, direction:DESC}) {
+              nodes { name visibility pushedAt primaryLanguage { name } }
+            }
           }
           search(query:$search, type:ISSUE) { issueCount }
         }
     """, login=login, search=f"is:pr reviewed-by:{login}")
     user = result["user"]
-    values = {key: field["totalCount"] for key, field in user.items() if key != "contributionsCollection"}
+    values = {key: field["totalCount"] for key, field in user.items() if "totalCount" in field}
+    # Skip the profile itself so automated refreshes never occupy a project slot.
+    values["projects"] = [
+        repo for repo in user["projects"]["nodes"]
+        if repo["visibility"] == "PUBLIC" and repo["name"].lower() != login.lower() and repo["pushedAt"]
+    ][:5]
     values["reviews"] = result["search"]["issueCount"]
     values["commits"] = commit_count(login)
     days = {}
     years = user["contributionsCollection"]["contributionYears"]
-    for year in range(today.year, min(years, default=today.year) - 1, -1):
+    start = first_monday(today)
+    for year in range(today.year, min([start.year, *years]) - 1, -1):
         data = query("""
             query($login:String!, $start:DateTime!, $end:DateTime!) {
               user(login:$login) {
@@ -81,11 +96,15 @@ def collect(login, today):
                 key = date.fromisoformat(day["date"])
                 if key.year == year:
                     days[key] = day["contributionCount"]
-        if any(not count for day, count in days.items() if day < today):
+        if year <= start.year and any(not count for day, count in days.items() if day < today):
             break
     values["streak"] = streak(days, today)
+    values["activity"] = [
+        (day, days.get(day, 0))
+        for day in (start + timedelta(days=i) for i in range((today - start).days + 1))
+    ]
 
-    # Aggregate only language bytes. Never publish repository names or API responses.
+    # The language query can include private repos. Only publish aggregate byte counts from it.
     totals = Counter()
     variables = {"login": login}
     while True:
@@ -113,15 +132,119 @@ def collect(login, today):
     return values, totals
 
 
+def render_activity(lines, label, activity):
+    colors = ["#d7d7df", "#ffb9d5", "#ff81b4", "#ed4088", "#981451"]
+    counts = [count for _, count in activity]
+    # Square-root scaling keeps lighter days visible even with a single large spike.
+    peak = max(counts)
+    lines.append('<g id="calendar" transform="translate(78 856)">')
+    for index, (day, count) in enumerate(activity):
+        week, weekday = divmod(index, 7)
+        level = 0 if not count else 1 + min(3, int(4 * (count / peak) ** 0.5))
+        lines.append(f'<rect x="{week * 24}" y="{weekday * 24}" width="20" height="20" '
+                     f'rx="2" fill="{colors[level]}"/>')
+        if weekday == 0 and day.day <= 7 and week < weeks_visible - 1:
+            label(week * 24, -13, day.strftime("%b").upper(), 16, 33, "#51515c", "start")
+    lines.append("</g>")
+    for index, color in enumerate(colors):
+        lines.append(f'<rect x="{546 + index * 22}" y="721" width="18" height="18" fill="{color}"/>')
+    period = f'{activity[0][0]:%d %b %Y} — {activity[-1][0]:%d %b %Y}'.upper()
+    label(30, 794, period, 18, 252, "#50505b", "start")
+    for x, value, caption in [
+        (30, sum(counts), "CONTRIBUTIONS"),
+        (281, sum(count > 0 for count in counts), "ACTIVE DAYS"),
+        (512, peak, "BEST DAY"),
+    ]:
+        text = f"{value:,}"
+        label(x, 1096, text, 39, len(text) * 19, anchor="start")
+        label(x, 1121, caption, 17, len(caption) * 10, "#555461", "start")
+
+
+skill_cells = {"TypeScript": 0, "Swift": 1, "Rust": 2, "Luau": 3, "Lua": 4, "MDX": 5, "JavaScript": 6}
+
+
+def skill_icon(lines, cell, x, y, size):
+    # The artwork has irregular gutters. Clip each sprite before scaling it into its slot.
+    row, column = divmod(cell, 3)
+    left = (0, 412, 840)[column]
+    top, height = ((0, 428), (432, 388), (820, 434))[row]
+    scale = size / max(412, height)
+    width_px, height_px = 412 * scale, height * scale
+    x += (size - width_px) / 2
+    y += (size - height_px) / 2
+    lines.append(
+        f'<svg x="{x:.2f}" y="{y:.2f}" width="{width_px:.2f}" height="{height_px:.2f}" '
+        f'viewBox="{left} {top} 412 {height}" '
+        f'overflow="hidden"><use xlink:href="#skill-sheet"/></svg>'
+    )
+
+
+def render_languages(lines, label, ranked, total):
+    rows = ranked[:7]
+    if len(ranked) > 7:
+        rows.append(("Other", sum(size for _, size in ranked[7:])))
+    lines.append('<g id="inventory" transform="translate(487 1150)">')
+    label(680, 68, f"{len(ranked)} LANGUAGES", 18, 131, "#51515c", "end")
+    for index, (name, size) in enumerate(rows):
+        cell = 7 if index == 7 else skill_cells.get(name, 8)
+        percent = f"{size / total:.2%}"
+        if index < 3:
+            x = index * 234
+            lines.append(f'<use xlink:href="#equipped" x="{x}" y="110"/>')
+            skill_icon(lines, cell, x + 6, 119, 85)
+            label(x + 97, 167, name, 22, min(102, len(name) * 11), "white", "start")
+            label(x + 97, 209, percent, 24, 85, "#ffbfda", "start")
+            label(x + 48, 223, "★★★", 17, 56, "#ffca46")
+        else:
+            if index == 3:
+                label(0, 284, "SUB SKILLS", 19, 104, anchor="start")
+                lines.append('<path d="M118 277H680" stroke="#afafb9"/>')
+            x = 60 + (index - 3) * 140
+            lines.append(f'<use xlink:href="#reserve" x="{x - 44}" y="301"/>')
+            skill_icon(lines, cell, x - 34, 306, 68)
+            label(x, 408, name, 19, min(130, len(name) * 10))
+            label(x, 434, percent, 18, 62, "#555461")
+    lines.append("</g>")
+
+
+def render_projects(lines, label, projects):
+    # Keep normal labels at their natural width. Only constrain unusually wide strings.
+    def column_width(text, size, limit):
+        units = sum(1 if c in "WMwm" else .8 if c.isupper() else .65 for c in text)
+        return limit if units * size > limit else None
+
+    lines.append('<g id="projects" transform="translate(30 1625)">')
+    if not projects:
+        label(0, 180, "No public projects yet", 22, 214, anchor="start")
+    for index, project in enumerate(projects):
+        y = 130 + 65 * index
+        name = project["name"]
+        language = (project["primaryLanguage"] or {}).get("name", "—")
+        pushed = project["pushedAt"][:10]
+        lines.append(f'<use xlink:href="#project-slot" y="{y}"/>')
+        if column_width(name, 21, 230):
+            middle = len(name) // 2
+            breaks = [i + 1 for i, c in enumerate(name) if c in "-_." and abs(i + 1 - middle) <= 3]
+            split = min(breaks, key=lambda i: abs(i - middle), default=middle)
+            for offset, part in [(22, name[:split]), (42, name[split:])]:
+                label(59, y + offset, part, 18, column_width(part, 18, 230), anchor="start")
+        else:
+            label(59, y + 33, name, 21, anchor="start")
+        label(310, y + 33, language, 19, column_width(language, 19, 134), "#525260", "start")
+        label(568, y + 33, pushed, 19, color="#454551", anchor="end")
+    lines.append("</g>")
+
+
 def render(source, stats, totals):
     if source.count(marker) != 1:
         raise ValueError("Missing artwork boundary")
     lines = [source.split(marker)[0] + marker, '<g font-family="Arial,sans-serif" font-weight="bold">']
 
-    def label(x, y, value, size, width, color="#24242b", anchor="middle"):
+    def label(x, y, value, size, width=None, color="#24242b", anchor="middle"):
+        fit = f' textLength="{width}" lengthAdjust="spacingAndGlyphs"' if width is not None else ""
         lines.append(
-            f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" text-anchor="{anchor}" '
-            f'textLength="{width}" lengthAdjust="spacingAndGlyphs">{escape(value)}</text>'
+            f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" text-anchor="{anchor}"'
+            f'{fit}>{escape(value)}</text>'
         )
 
     for x, key in [(820, "followers"), (990, "following")]:
@@ -138,13 +261,17 @@ def render(source, stats, totals):
         label(1148, y, value, 25 if index == 0 else 20, min(92, width), anchor="end")
     initials = {"TypeScript": "TS", "JavaScript": "JS", "Rust": "Rs", "Swift": "Swift"}
     total = sum(totals.values())
-    for x, (name, size) in zip([868, 986, 1105], sorted(totals.items(), key=lambda pair: (-pair[1], pair[0]))):
+    ranked = sorted(totals.items(), key=lambda pair: (-pair[1], pair[0]))
+    for x, (name, size) in zip([868, 986, 1105], ranked):
         icon = initials.get(name, name[:3])
         label(x, 531, icon, 31, min(85, len(icon) * 19), "white")
         label(x, 555, f"{100 * size / total:.2f}%", 16, 55, "#ffdaea")
         label(x, 581, name, 16, min(100, len(name) * 8))
     label(897, 622, f"{len(totals)} LANGUAGES", 18, 124, "white")
     label(1075, 622, f'{stats["issueComments"]:,} COMMENTS', 18, 140, "white")
+    render_activity(lines, label, stats["activity"])
+    render_languages(lines, label, ranked, total)
+    render_projects(lines, label, stats["projects"])
     lines.append("</g></svg>\n")
     output = "\n".join(lines)
     ElementTree.fromstring(output)
