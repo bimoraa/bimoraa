@@ -6,15 +6,14 @@
   <path d="M1150 30h16v3h-16z M1150 36h16v3h-16z M1150 42h16v3h-16z"/>
 </g>
 <defs>
-  <linearGradient id="heat" x2="0" y2="1">
-    <stop stop-color="#ff3848"/>
-    <stop offset="1" stop-color="#ff961b"/>
-  </linearGradient>
-  <g id="flame">
-    <path d="M16 0C24 4 25 10 24 14Q27 13 28 9C36 22 28 30 18 30C7 30 2 20 8 10Q8 14 12 15C10 9 19 7 16 0Z"
-          fill="url(#heat)" stroke="#e75017" stroke-linejoin="round"/>
-    <path d="M18 9C18 15 11 17 11 22A7 7 0 0 0 25 22L24 18L21 21Q23 15 18 9Z" fill="#ffda43"/>
-    <path d="M18 19Q11 28 18 28Q24 28 18 19Z" fill="#fff5bc"/>
+  <g id="flame" shape-rendering="crispEdges">
+    <g transform="translate(5 0) scale(2)">
+      <path fill="#351d31" d="M5 0H8V1H9V2H10V5H11V4H12V7H13V12H12V13H11V14H9V15H4V14H2V13H1V12H0V7H1V5H3V7H4V4H5V3H6V2H5Z"/>
+      <path fill="#ff4934" d="M6 1H8V2H9V7H10V6H11V8H12V12H11V13H9V14H4V13H2V12H1V8H2V7H3V9H4V8H5V5H6V4H7V2H6Z"/>
+      <path fill="#ff9224" d="M7 4H8V8H9V10H10V8H11V12H10V13H9V14H4V13H3V12H2V10H5V8H6V6H7Z"/>
+      <path fill="#ffdb35" d="M6 8H7V9H8V11H9V10H10V13H9V14H4V13H3V11H5V10H6Z"/>
+      <path fill="#fff9c4" d="M6 11H7V12H8V14H5V12H6Z"/>
+    </g>
     <rect y="35" width="36" height="5" fill="#ff9324"/>
   </g>
 </defs>
