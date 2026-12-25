@@ -6,17 +6,23 @@
   <path d="M1150 30h16v3h-16z M1150 36h16v3h-16z M1150 42h16v3h-16z"/>
 </g>
 <defs>
-  <g id="star">
-    <path d="M18 0 22 10 33 11 24 18 27 29 18 23 9 29 12 18 3 11 14 10Z"
-          fill="#ffca46" stroke="#e3a129" stroke-linejoin="round"/>
-    <rect y="35" width="36" height="5" fill="#ffbe34"/>
+  <linearGradient id="heat" x2="0" y2="1">
+    <stop stop-color="#ff3848"/>
+    <stop offset="1" stop-color="#ff961b"/>
+  </linearGradient>
+  <g id="flame">
+    <path d="M16 0C24 4 25 10 24 14Q27 13 28 9C36 22 28 30 18 30C7 30 2 20 8 10Q8 14 12 15C10 9 19 7 16 0Z"
+          fill="url(#heat)" stroke="#e75017" stroke-linejoin="round"/>
+    <path d="M18 9C18 15 11 17 11 22A7 7 0 0 0 25 22L24 18L21 21Q23 15 18 9Z" fill="#ffda43"/>
+    <path d="M18 19Q11 28 18 28Q24 28 18 19Z" fill="#fff5bc"/>
+    <rect y="35" width="36" height="5" fill="#ff9324"/>
   </g>
 </defs>
-<use xlink:href="#star" x="958" y="204"/>
-<use xlink:href="#star" x="999" y="204"/>
-<use xlink:href="#star" x="1040" y="204"/>
-<use xlink:href="#star" x="1081" y="204"/>
-<use xlink:href="#star" x="1122" y="204"/>
+<use xlink:href="#flame" x="958" y="204"/>
+<use xlink:href="#flame" x="999" y="204"/>
+<use xlink:href="#flame" x="1040" y="204"/>
+<use xlink:href="#flame" x="1081" y="204"/>
+<use xlink:href="#flame" x="1122" y="204"/>
 <!-- live stats -->
 <g font-family="Arial,sans-serif" font-weight="bold">
 <text x="820" y="43" fill="white" font-size="17" text-anchor="middle" textLength="114" lengthAdjust="spacingAndGlyphs">14 FOLLOWERS</text>
