@@ -126,8 +126,11 @@ def render(source, stats, totals):
 
     for x, key in [(820, "followers"), (990, "following")]:
         label(x, 43, f"{stats[key]:,} {key.upper()}", 17, 114, "white")
-    label(815, 244, str(stats["streak"]), 46, 69, anchor="start")
-    label(912, 244, "DAY" if stats["streak"] == 1 else "DAYS", 18, 39)
+    count = str(stats["streak"])
+    width = min(80, len(count) * 24)
+    label(815, 244, count, 46, width, anchor="start")
+    unit = "DAY" if stats["streak"] == 1 else "DAYS"
+    label(815 + width + 9, 244, unit, 18, len(unit) * 10, anchor="start")
     fields = ["commits", "repositoriesContributedTo", "pullRequests", "reviews", "issues"]
     for index, (key, y) in enumerate(zip(fields, [285, 328, 362, 396, 430])):
         value = f"{stats[key]:,}"
