@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="475" viewBox="0 0 1200 475" font-family="Arial,sans-serif" font-weight="bold" role="img" class="fighting">
-<title>Ian versus Merge Conflict · 117 of 1000 HP · 883 contributions since 2026-12-21</title>
+<title>Ian versus Merge Conflict · 106 of 1000 HP · 894 contributions since 2026-12-21</title>
 <defs>
 <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
     <path d="M25 0H0V25" fill="none" stroke="#fff" opacity=".75"/>
@@ -404,8 +404,8 @@
 <use x="-32" xlink:href="#digit-0"/>
 <use x="-38" xlink:href="#digit-1"/>
 <use x="-47" xlink:href="#digit-slash"/>
-<use x="-56" xlink:href="#digit-7"/>
-<use x="-62" xlink:href="#digit-1"/>
+<use x="-56" xlink:href="#digit-6"/>
+<use x="-62" xlink:href="#digit-0"/>
 <use x="-68" xlink:href="#digit-1"/>
 </g>
 </g>
@@ -415,9 +415,9 @@
 <rect x="10" y="7" width="526" height="20" fill="#241735" />
 <rect x="13" y="10" width="520" height="14" fill="#5d4975" />
 <g class="hp">
-<rect x="13" y="10" width="60.84" height="14" fill="#ff295b" />
-<rect x="13" y="10" width="60.84" height="4" fill="#ffb582" />
-<rect x="13" y="21" width="60.84" height="3" fill="#d41668" />
+<rect x="13" y="10" width="55.12" height="14" fill="#ff295b" />
+<rect x="13" y="10" width="55.12" height="4" fill="#ffb582" />
+<rect x="13" y="21" width="55.12" height="3" fill="#d41668" />
 </g>
 <rect x="37" y="10" width="3" height="14" fill="#271c3f" />
 <rect x="63" y="10" width="3" height="14" fill="#271c3f" />
@@ -455,7 +455,7 @@
 <text x="269" y="37" font-size="18" fill="#ddc4fb" >21 – 27 DEC</text>
 <rect x="420" y="15" width="2" height="29" fill="#76608c" />
 <text x="744" y="38" font-size="23" fill="#fdfbff" text-anchor="end" letter-spacing=".65">
-<tspan fill="#ff95bf">883</tspan> CONTRIBUTIONS</text>
+<tspan fill="#ff95bf">894</tspan> CONTRIBUTIONS</text>
 </g>
 <defs><g id="pet-body"><path fill="#593929" d="M14 -1h4v1h-4ZM12 0h2v1h-2ZM18 0h2v1h-2ZM11 1h1v1h-1ZM20 1h1v1h-1ZM11 2h1v1h-1ZM20 2h1v1h-1ZM9 3h3v1h-3ZM20 3h3v1h-3ZM7 4h2v1h-2ZM23 4h2v1h-2ZM6 5h1v1h-1ZM25 5h1v1h-1ZM5 6h1v1h-1ZM26 6h1v1h-1ZM4 7h1v1h-1ZM27 7h1v1h-1ZM3 8h1v1h-1ZM28 8h1v1h-1ZM2 9h1v1h-1ZM29 9h1v1h-1ZM2 10h1v1h-1ZM29 10h1v1h-1ZM1 11h1v1h-1ZM30 11h1v1h-1ZM1 12h1v1h-1ZM30 12h1v1h-1ZM1 13h1v1h-1ZM30 13h1v1h-1ZM1 14h1v1h-1ZM30 14h1v1h-1ZM1 15h1v1h-1ZM30 15h1v1h-1ZM1 16h1v1h-1ZM30 16h1v1h-1ZM2 17h1v1h-1ZM29 17h1v1h-1ZM2 18h1v1h-1ZM29 18h1v1h-1ZM3 19h1v1h-1ZM28 19h1v1h-1ZM3 20h1v1h-1ZM28 20h1v1h-1ZM2 21h1v1h-1ZM29 21h1v1h-1ZM1 22h1v1h-1ZM30 22h1v1h-1ZM1 23h1v1h-1ZM30 23h1v1h-1ZM0 24h1v1h-1ZM31 24h1v1h-1ZM0 25h1v1h-1ZM31 25h1v1h-1ZM0 26h1v1h-1ZM31 26h1v1h-1ZM-1 27h1v1h-1ZM32 27h1v1h-1ZM-1 28h1v1h-1ZM32 28h1v1h-1ZM-1 29h1v1h-1ZM32 29h1v1h-1ZM-1 30h1v1h-1ZM32 30h1v1h-1ZM0 31h1v1h-1ZM31 31h1v1h-1ZM0 32h1v1h-1ZM31 32h1v1h-1ZM1 33h1v1h-1ZM30 33h1v1h-1ZM2 34h1v1h-1ZM29 34h1v1h-1ZM3 35h2v1h-2ZM27 35h2v1h-2ZM5 36h2v1h-2ZM25 36h2v1h-2ZM7 37h3v1h-3ZM22 37h3v1h-3ZM10 38h12v1h-12Z"/><path fill="#fffdf1" d="M14 0h1v1h-1ZM12 1h1v1h-1ZM12 2h1v1h-1ZM12 3h1v1h-1ZM9 4h1v1h-1ZM7 5h1v1h-1ZM6 6h1v1h-1ZM5 7h1v1h-1ZM4 8h1v1h-1ZM3 9h1v1h-1ZM3 10h1v1h-1Z"/><path fill="#fff1d9" d="M15 0h2v1h-2ZM13 1h6v1h-6ZM13 2h6v1h-6ZM13 3h6v1h-6ZM10 4h12v1h-12ZM8 5h16v1h-16ZM7 6h18v1h-18ZM6 7h20v1h-20ZM5 8h22v1h-22ZM4 9h24v1h-24ZM4 10h24v1h-24ZM2 11h27v1h-27ZM2 12h27v1h-27ZM2 13h27v1h-27ZM2 14h27v1h-27ZM2 15h27v1h-27ZM2 16h27v1h-27ZM3 17h25v1h-25ZM3 18h25v1h-25ZM4 19h23v1h-23ZM4 20h23v1h-23ZM3 21h25v1h-25ZM2 22h27v1h-27ZM2 23h27v1h-27ZM1 24h29v1h-29ZM1 25h29v1h-29ZM1 26h29v1h-29ZM0 27h31v1h-31ZM0 28h31v1h-31ZM0 29h31v1h-31ZM0 30h31v1h-31ZM1 31h29v1h-29ZM1 32h29v1h-29ZM2 33h27v1h-27ZM3 34h25v1h-25ZM5 35h21v1h-21Z"/><path fill="#ffe8c5" d="M17 0h1v1h-1ZM19 1h1v1h-1ZM19 2h1v1h-1ZM19 3h1v1h-1ZM22 4h1v1h-1ZM24 5h1v1h-1ZM25 6h1v1h-1ZM26 7h1v1h-1ZM27 8h1v1h-1ZM28 9h1v1h-1ZM28 10h1v1h-1ZM29 11h1v1h-1ZM29 12h1v1h-1ZM29 13h1v1h-1ZM29 14h1v1h-1ZM29 15h1v1h-1ZM7 36h18v1h-18Z"/><path fill="#f4d2ad" d="M29 16h1v1h-1ZM28 17h1v1h-1ZM28 18h1v1h-1ZM27 19h1v1h-1ZM27 20h1v1h-1ZM28 21h1v1h-1ZM29 22h1v1h-1ZM29 23h1v1h-1ZM30 24h1v1h-1ZM30 25h1v1h-1ZM30 26h1v1h-1ZM31 27h1v1h-1ZM31 28h1v1h-1ZM31 29h1v1h-1ZM31 30h1v1h-1ZM30 31h1v1h-1ZM30 32h1v1h-1ZM29 33h1v1h-1ZM28 34h1v1h-1ZM26 35h1v1h-1ZM10 37h12v1h-12Z"/></g>
 <g id="pet-feet"><path fill="#593929" d="M5 35h10v1h-10ZM17 35h10v1h-10ZM4 36h1v1h-1ZM15 36h2v1h-2ZM27 36h1v1h-1ZM3 37h1v1h-1ZM28 37h1v1h-1ZM3 38h1v1h-1ZM28 38h1v1h-1ZM3 39h1v1h-1ZM15 39h2v1h-2ZM28 39h1v1h-1ZM3 40h1v1h-1ZM14 40h1v1h-1ZM17 40h1v1h-1ZM28 40h1v1h-1ZM4 41h1v1h-1ZM12 41h2v1h-2ZM18 41h2v1h-2ZM27 41h1v1h-1ZM5 42h7v1h-7ZM20 42h7v1h-7Z"/><path fill="#f4d2ad" d="M5 36h10v1h-10ZM17 36h10v1h-10ZM4 37h24v1h-24ZM4 38h24v1h-24ZM4 39h11v1h-11ZM17 39h11v1h-11ZM5 40h8v1h-8ZM19 40h8v1h-8Z"/><path fill="#e4b385" d="M4 40h1v1h-1ZM13 40h1v1h-1ZM18 40h1v1h-1ZM27 40h1v1h-1ZM5 41h7v1h-7ZM20 41h7v1h-7Z"/></g>
