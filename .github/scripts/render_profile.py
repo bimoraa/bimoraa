@@ -40,6 +40,16 @@ def streak(days, today):
     return count
 
 
+def best_streak(days):
+    previous = None
+    longest = run = 0
+    for day in sorted(day for day, count in days.items() if count):
+        run = run + 1 if previous and (day - previous).days == 1 else 1
+        longest = max(longest, run)
+        previous = day
+    return longest
+
+
 def commit_count(login):
     response = subprocess.run(
         ["gh", "api", f"search/commits?q=author:{login}&per_page=1", "--jq",
@@ -80,7 +90,8 @@ def collect(login, today):
     days = {}
     years = user["contributionsCollection"]["contributionYears"]
     start = first_monday(today)
-    for year in range(today.year, min([start.year, *years]) - 1, -1):
+    # Achievement records cover all contribution years, even outside the visible calendar.
+    for year in sorted(set(years) | {today.year, start.year}, reverse=True):
         data = query("""
             query($login:String!, $start:DateTime!, $end:DateTime!) {
               user(login:$login) {
@@ -94,11 +105,11 @@ def collect(login, today):
         for week in collection["contributionCalendar"]["weeks"]:
             for day in week["contributionDays"]:
                 key = date.fromisoformat(day["date"])
-                if key.year == year:
+                if key.year == year and key <= today:
                     days[key] = day["contributionCount"]
-        if year <= start.year and any(not count for day, count in days.items() if day < today):
-            break
     values["streak"] = streak(days, today)
+    values["best_streak"] = best_streak(days)
+    values["best_day"] = max(days.values(), default=0)
     values["activity"] = [
         (day, days.get(day, 0))
         for day in (start + timedelta(days=i) for i in range((today - start).days + 1))
@@ -130,6 +141,44 @@ def collect(login, today):
     if not totals or not days:
         raise ValueError("Missing profile data")
     return values, totals
+
+
+def render_achievements(lines, label, metrics):
+    awards = [
+        ("sprout", "Touch Grass", "best_streak", 100, "day streak"),
+        ("moon", "No Sleep", "best_day", 500, "contributions in a day"),
+        ("keyboard", "Keyboard Destroyer", "commits", 10000, "commits"),
+        ("globe", "Multilingual", "languages", 30, "languages"),
+        ("crown", "Unemployed Behavior", "best_streak", 365, "day streak"),
+    ]
+    earned = sum(metrics[key] >= goal for _, _, key, goal, _ in awards)
+    lines.append('<g id="achievements" transform="translate(25 95)">')
+    lines.append('<use xlink:href="#award-header"/>')
+    label(46, 28, "ACHIEVEMENTS", 20, 154, "white", "start")
+    label(257, 21, f"{earned} / {len(awards)}", 20, 46, "#ffcf55")
+    label(257, 34, "UNLOCKED", 11, 57, "white")
+    for index, (icon, title, key, goal, unit) in enumerate(awards):
+        value = metrics[key]
+        unlocked = value >= goal
+        state = "unlocked" if unlocked else "locked"
+        lines.append(f'<g transform="translate(0 {61 + index * 72})" data-name="{title}" data-state="{state}">')
+        lines.append(f'<title>{title} — {state} ({value:,} / {goal:,} {unit})</title>')
+        lines.append('<use xlink:href="#award-row"/>')
+        sprite = icon if unlocked else "lock"
+        lines.append(f'<use xlink:href="#award-{sprite}" transform="translate(5 7) scale(3)"/>')
+        label(66, 24, title, 20, min(205, len(title) * 10), "#25252e" if unlocked else "#585865", "start")
+        if unlocked:
+            separator = "-" if key == "best_streak" else " "
+            caption = f"{goal:,}{separator}{unit}"
+            lines.append('<use xlink:href="#award-check" x="272" y="19"/>')
+        else:
+            progress_unit = "days" if key == "best_streak" else unit
+            caption = f"{value:,} / {goal:,} {progress_unit}"
+            lines.append('<path d="M66 55H290" stroke="#c4c4ce" stroke-width="4"/>')
+            lines.append(f'<path d="M66 55h{224 * value / goal:.2f}" stroke="#ee438b" stroke-width="4"/>')
+        label(66, 44, caption, 15, min(221, len(caption) * 7.4), "#54545e", "start")
+        lines.append("</g>")
+    lines.append("</g>")
 
 
 def render_activity(lines, label, activity):
@@ -247,6 +296,7 @@ def render(source, stats, totals):
             f'{fit}>{escape(value)}</text>'
         )
 
+    render_achievements(lines, label, {**stats, "languages": len(totals)})
     for x, key in [(820, "followers"), (990, "following")]:
         label(x, 43, f"{stats[key]:,} {key.upper()}", 17, 114, "white")
     count = str(stats["streak"])

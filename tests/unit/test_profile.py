@@ -11,6 +11,32 @@ import render_profile as card
 
 
 class ProfileTests(unittest.TestCase):
+    def test_best_streak_counts_across_years_but_not_gaps(self):
+        days = {date(2026, 1, 1): 9, date(2025, 12, 31): 1, date(2026, 1, 3): 1,
+                date(2026, 1, 4): 0, date(2026, 1, 5): 1}
+        self.assertEqual(card.best_streak(days), 2)
+        self.assertEqual(card.best_streak({date(2026, 1, 1): 0}), 0)
+
+    def test_achievement_thresholds(self):
+        for key, target, title in [
+            ("best_streak", 100, "Touch Grass"),
+            ("best_day", 500, "No Sleep"),
+            ("commits", 10000, "Keyboard Destroyer"),
+            ("languages", 30, "Multilingual"),
+            ("best_streak", 365, "Unemployed Behavior"),
+        ]:
+            for offset in [-1, 0, 1]:
+                with self.subTest(title=title, offset=offset):
+                    metrics = dict(best_streak=0, best_day=0, commits=0, languages=0)
+                    metrics[key] = target + offset
+                    lines = []
+                    card.render_achievements(lines, lambda *args, **kwargs: None, metrics)
+                    panel = ElementTree.fromstring('<svg xmlns:xlink="http://www.w3.org/1999/xlink">'
+                                                   + "".join(lines) + "</svg>")
+                    badge = panel.find(f".//g[@data-name='{title}']")
+                    self.assertEqual(badge.get("data-state"), "locked" if offset < 0 else "unlocked")
+                    self.assertEqual("#award-lock" in ElementTree.tostring(badge, encoding="unicode"), offset < 0)
+
     def test_streak_crosses_year_and_allows_unfinished_today(self):
         today = date(2026, 1, 2)
         days = {date(2025, 12, 31): 1, date(2026, 1, 1): 2, today: 0}
@@ -32,18 +58,22 @@ class ProfileTests(unittest.TestCase):
 
         fields = "followers following repositoriesContributedTo issues issueComments pullRequests"
         user = {field: {"totalCount": 2} for field in fields.split()}
-        user["contributionsCollection"] = {"contributionYears": [2026]}
+        user["contributionsCollection"] = {"contributionYears": [2026, 2023]}
         user["projects"] = {"nodes": [
             {"name": "Unagys", "visibility": "PUBLIC", "pushedAt": "2026-02-10"},
             {"name": "hidden-repo", "visibility": "PRIVATE"},
             {"name": "demo-project", "visibility": "PUBLIC", "pushedAt": "2026-02-09", "primaryLanguage": None},
         ]}
         week = {"contributionDays": [{"date": "2026-02-10", "contributionCount": 1}]}
-        previous = {"contributionDays": [{"date": "2025-12-31", "contributionCount": 8}]}
+        previous = {"contributionDays": [{"date": "2025-12-31", "contributionCount": 8},
+                                         {"date": "2025-12-30", "contributionCount": 0}]}
+        old = {"contributionDays": [{"date": "2023-07-01", "contributionCount": 500},
+                                    {"date": "2023-07-02", "contributionCount": 1}]}
         responses = [
             {"user": user, "search": {"issueCount": 4}},
             {"user": {"contributionsCollection": {"contributionCalendar": {"weeks": [week]}}}},
             {"user": {"contributionsCollection": {"contributionCalendar": {"weeks": [previous]}}}},
+            {"user": {"contributionsCollection": {"contributionCalendar": {"weeks": [old]}}}},
             page(4, True), page(6, False),
         ]
         with (
@@ -56,6 +86,7 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(stats["activity"][0][0].weekday(), 0)
         self.assertEqual(len(stats["activity"]), 177)
         self.assertEqual(sum(count for _, count in stats["activity"]), 9)
+        self.assertEqual((stats["streak"], stats["best_streak"], stats["best_day"]), (1, 2, 500))
         source = card.profile.read_text()
         output = card.render(source, stats, totals)
         self.assertIn("A&amp;B", output)
@@ -70,6 +101,10 @@ class ProfileTests(unittest.TestCase):
         names = ["MacHooSDK", "lua-aegis", "an-extra-long-project-name"]
         stats["projects"] = [dict(stats["projects"][0], name=name) for name in names]
         svg = ElementTree.fromstring(card.render(source, stats, totals))
+        panel = svg.find(".//*[@id='achievements']")
+        self.assertEqual(len(panel.findall(".//*[@data-state='unlocked']")), 1)
+        self.assertEqual(len(panel.findall(".//*[@data-state='locked']")), 4)
+        self.assertIn("1 / 5", list(panel.itertext()))
         cells = svg.findall(".//*[@id='calendar']/{*}rect")
         self.assertEqual(len(cells), len(stats["activity"]))
         inventory = svg.findall(".//*[@id='inventory']/{*}text")
