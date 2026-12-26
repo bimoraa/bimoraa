@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 
 profile = Path(__file__).resolve().parents[2] / "profile.svg"
 marker = "<!-- live stats -->"
+overlay_marker = "<!-- foreground artwork -->"
 weeks_visible = 26
 
 
@@ -386,9 +387,11 @@ def render_boss(activity):
 
 
 def render(source, stats, totals):
-    if source.count(marker) != 1:
+    if source.count(marker) != 1 or source.count(overlay_marker) != 1:
         raise ValueError("Missing artwork boundary")
-    lines = [source.split(marker)[0] + marker, '<g font-family="Arial,sans-serif" font-weight="bold">']
+    background, dynamic = source.split(marker)
+    _, foreground = dynamic.split(overlay_marker)
+    lines = [background + marker, '<g font-family="Arial,sans-serif" font-weight="bold">']
 
     def label(x, y, value, size, width=None, color="#24242b", anchor="middle"):
         fit = f' textLength="{width}" lengthAdjust="spacingAndGlyphs"' if width is not None else ""
@@ -423,7 +426,7 @@ def render(source, stats, totals):
     render_activity(lines, label, stats["activity"])
     render_languages(lines, label, ranked, total)
     render_projects(lines, label, stats["projects"])
-    lines.append("</g></svg>\n")
+    lines.extend(["</g>", overlay_marker + foreground])
     output = "\n".join(lines)
     ElementTree.fromstring(output)
     return output

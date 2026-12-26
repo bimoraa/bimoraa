@@ -39,7 +39,53 @@
       16% { transform: translateY(0) scale(.94) }
       23% { transform: translateY(-3px) scale(1.08) }
     }
-  </style>
+
+    @media (prefers-reduced-motion: no-preference) {
+      .logo-copy > path {
+        animation: ripple 4.8s infinite;
+        animation-delay: var(--lag);
+        transform-origin: var(--pivot);
+      }
+      .logo-copy > .spark-dot {
+        animation: toss 4.8s infinite;
+        transform-origin: 709px 10px;
+      }
+      .spark-burst {
+        animation: burst 4.8s infinite;
+        transform-origin: 0 0;
+      }
+      .ring-tilt {
+        transform-origin: 396px 258px;
+        animation: tilt 4.8s ease-in-out infinite;
+      }
+    }
+    @keyframes ripple {
+      0%, 19%, 54%, 100% { transform: none }
+      23% { transform: translateY(2px) scale(1.006,.987); animation-timing-function: cubic-bezier(.15,.8,.27,1) }
+      29% { transform: translateY(var(--rise)) rotate(var(--angle)) scale(.997,1.024);
+        animation-timing-function: cubic-bezier(.6,.05,.85,.65) }
+      36% { transform: translateY(2px) scale(1,.987); animation-timing-function: ease-out }
+      41% { transform: translateY(-3px) }
+      47% { transform: translateY(1px) }
+    }
+    @keyframes toss {
+      0%,41% { transform: none }
+      45% { transform: translateY(3px) rotate(-12deg) scale(.89); animation-timing-function: cubic-bezier(.2,.8,.3,1) }
+      53% { transform: translate(-4px,-17px) rotate(144deg) scale(1.06); animation-timing-function:ease-in }
+      60% { transform: translateY(2px) rotate(368deg) scale(.93) }
+      65% { transform: translateY(-5px) rotate(356deg) scale(1.03) }
+      72%,100% { transform: rotate(360deg) }
+    }
+    @keyframes burst {
+      0%,48%,66%,100% { opacity:0; transform: scale(.1) }
+      53% { opacity:1; transform: scale(1.18) }
+      58% { opacity:.92; transform: scale(.76) }
+    }
+    @keyframes tilt {
+      0%,100% { transform: rotate(-1.5deg) }
+      50% { transform: rotate(2.6deg) }
+    }
+</style>
   <defs>
     <linearGradient id="panel" x2="1" y2=".4">
       <stop stop-color="#dfdfe4"/><stop offset=".72" stop-color="#faf9fb"/><stop offset="1" stop-color="#f4d4e3"/>
@@ -67,20 +113,20 @@
       <stop offset=".85" stop-color="#e1e6fb"/><stop offset="1" stop-color="#797692"/>
     </linearGradient>
     <!-- Custom italic lettering. The lower stroke of the g sweeps back under the name. -->
-    <g id="word" fill-rule="evenodd" stroke-linejoin="round">
-      <path d="M0 0H61V122Q61 150 88 150T115 122V0H176V123Q176 201 87 201Q0 201 0 123Z"/>
-      <path d="M186 55H242V71Q258 51 288 51Q335 51 335 105V197H277V115
+
+    <mask id="lettering" maskUnits="userSpaceOnUse" x="-20" y="-75" width="800" height="355">
+      <g class="logo-copy" fill-rule="evenodd" stroke-linejoin="round" fill="white">
+      <path style="--lag:0s;--pivot:88px 152px;--rise:-16px;--angle:-2deg" d="M0 0H61V122Q61 150 88 150T115 122V0H176V123Q176 201 87 201Q0 201 0 123Z"/>
+      <path style="--lag:.24s;--pivot:260px 155px;--rise:-18px;--angle:-1deg" d="M186 55H242V71Q258 51 288 51Q335 51 335 105V197H277V115
                Q277 96 262 96Q243 96 243 119V197H186Z"/>
-      <path d="M446 55H502V197H446V181Q432 201 403 201Q343 201 343 128Q343 51 404 51Q431 51 446 70Z
+      <path style="--lag:.48s;--pivot:423px 156px;--rise:-17px;--angle:1deg" d="M446 55H502V197H446V181Q432 201 403 201Q343 201 343 128Q343 51 404 51Q431 51 446 70Z
                M446 126Q446 96 424 96T402 126T424 156T446 126Z"/>
-      <path d="M612 55H669V175Q669 250 582 250L92 235Q347 209 579 209Q613 209 613 181V174
+      <path style="--lag:.72s;--pivot:566px 158px;--rise:-7px;--angle:-.5deg" d="M612 55H669V175Q669 250 582 250L92 235Q347 209 579 209Q613 209 613 181V174
                Q595 194 569 194Q510 194 510 123Q510 51 570 51Q598 51 612 69Z
                M613 123Q613 96 591 96T569 123T591 150T613 123Z"/>
-      <path d="M680 55H738V197H680Z"/>
-      <path d="M709 -26L719 -1L747 1L725 18L732 45L709 30L686 45L693 18L671 1L699 -1Z"/>
+      <path style="--lag:.96s;--pivot:705px 156px;--rise:-10px;--angle:1.5deg" d="M680 55H738V197H680Z"/>
+      <path class="spark-dot" d="M709 -26L719 -1L747 1L725 18L732 45L709 30L686 45L693 18L671 1L699 -1Z"/>
     </g>
-    <mask id="lettering" maskUnits="userSpaceOnUse" x="-2" y="-30" width="754" height="284">
-      <use xlink:href="#word" fill="white"/>
     </mask>
     <path id="flash" d="M0 -43Q3 -4 26 0Q3 3 0 43Q-3 3 -26 0Q-3 -4 0 -43Z"/>
     <path id="life" fill="#fa4387" stroke="#292931" stroke-width="2"
@@ -107,12 +153,96 @@
                L804 139Q734 158 694 204Q648 249 633 313Z"/>
     </clipPath>
   </defs>
-  <rect width="1200" height="530" fill="url(#panel)"/>
-  <path fill="url(#pink)" d="M774 0H1157L918 530H535Z"/>
-  <path fill="url(#dots)" d="M715 130H1070L893 530H535Z"/>
-  <rect width="1200" height="530" fill="url(#grid)"/>
+
+<defs>
+  <linearGradient id="flow-edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1192.28" y2="688.36">
+  <stop offset="0" stop-color="#d9d9df" stop-opacity="1"/>
+<stop offset="0.47" stop-color="#fafafb" stop-opacity="1"/>
+<stop offset="0.8" stop-color="#ebebee" stop-opacity="1"/>
+<stop offset="1" stop-color="#d1d0d6" stop-opacity="1"/>
+</linearGradient>
+  <linearGradient id="flow-paper" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+  <stop offset="0" stop-color="#e6e6eb" stop-opacity="1"/>
+<stop offset="0.37" stop-color="#faf9fc" stop-opacity="1"/>
+<stop offset="0.68" stop-color="#f8f7fa" stop-opacity="1"/>
+<stop offset="1" stop-color="#e6e6ec" stop-opacity="1"/>
+</linearGradient>
+  <linearGradient id="flow-entry" gradientUnits="userSpaceOnUse" x1="0" y1="650" x2="0" y2="920">
+  <stop offset="0" stop-color="white" stop-opacity="0"/>
+<stop offset="0.09" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="1"/>
+</linearGradient>
+  <linearGradient id="flow-glaze" gradientUnits="userSpaceOnUse" x1="0" y1="650" x2="0" y2="675">
+  <stop offset="0" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="1"/>
+</linearGradient>
+  <linearGradient id="flow-ribbon" gradientUnits="userSpaceOnUse" x1="0" y1="675" x2="0" y2="1625">
+  <stop offset="0" stop-color="#fb8bb3" stop-opacity="1"/>
+<stop offset="0.065" stop-color="#ffa3ca" stop-opacity="0.47"/>
+<stop offset="0.18" stop-color="#ffbad4" stop-opacity="0.18"/>
+<stop offset="0.37" stop-color="#ffbad4" stop-opacity="0.18"/>
+<stop offset="0.6" stop-color="#ffb5d1" stop-opacity="0.64"/>
+<stop offset="1" stop-color="#ff85ba" stop-opacity="0.62"/>
+</linearGradient>
+  <linearGradient id="flow-stripe" gradientUnits="userSpaceOnUse" x1="0" y1="1050" x2="0" y2="3105">
+  <stop offset="0" stop-color="#ffc4dc" stop-opacity="0.24"/>
+<stop offset="0.28" stop-color="#ffa8cd" stop-opacity="0.58"/>
+<stop offset="0.52" stop-color="#ff93bb" stop-opacity="0.58"/>
+<stop offset="0.72" stop-color="#ffc1da" stop-opacity="0.6"/>
+<stop offset="0.84" stop-color="#ffb1d5" stop-opacity="0.62"/>
+<stop offset="1" stop-color="#ff70af" stop-opacity="0.95"/>
+</linearGradient>
+  <linearGradient id="flow-tint" gradientUnits="userSpaceOnUse" x1="0" y1="655" x2="0" y2="3105">
+  <stop offset="0" stop-color="white" stop-opacity="0"/>
+<stop offset="0.17" stop-color="white" stop-opacity="0.25"/>
+<stop offset="0.36" stop-color="white" stop-opacity="0.03"/>
+<stop offset="0.62" stop-color="white" stop-opacity="0.17"/>
+<stop offset="1" stop-color="white" stop-opacity="0.25"/>
+</linearGradient>
+  <linearGradient id="flow-ink" gradientUnits="userSpaceOnUse" x1="0" y1="675" x2="0" y2="3105">
+  <stop offset="0" stop-color="white" stop-opacity="0.85"/>
+<stop offset="0.07" stop-color="white" stop-opacity="0"/>
+<stop offset="0.24" stop-color="white" stop-opacity="0"/>
+<stop offset="0.4" stop-color="white" stop-opacity="0.3"/>
+<stop offset="0.55" stop-color="white" stop-opacity="0.06"/>
+<stop offset="0.734" stop-color="white" stop-opacity="0.68"/>
+<stop offset="0.8" stop-color="white" stop-opacity="0.18"/>
+<stop offset="1" stop-color="white" stop-opacity="0.9"/>
+</linearGradient>
+  <pattern id="flow-grid" patternUnits="userSpaceOnUse" width="25" height="25">
+    <path d="M.5 0V25M0 .5H25" fill="none" stroke="white" opacity=".53"/>
+  </pattern>
+  <pattern id="flow-dots" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="skewX(-24)">
+    <circle cx="3" cy="3" r="1.35" fill="white" opacity=".66"/>
+  </pattern>
+  <pattern id="flow-lines" patternUnits="userSpaceOnUse" width="600" height="346.41">
+    <path d="M0 135L233.827 0M233.827 346.41L600 135M0 308.205L533.827 0M533.827 346.41L600 308.205" stroke="#292736" stroke-width="1" opacity=".04"/>
+  </pattern>
+  <mask id="flow-m-entry" maskUnits="userSpaceOnUse" x="0" y="650" width="1200" height="2455">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-entry)"/></mask>
+<mask id="flow-m-glaze" maskUnits="userSpaceOnUse" x="0" y="650" width="1200" height="2455">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-glaze)"/></mask>
+<mask id="flow-m-ink" maskUnits="userSpaceOnUse" x="0" y="650" width="1200" height="2455">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-ink)"/></mask>
+<mask id="flow-m-tint" maskUnits="userSpaceOnUse" x="0" y="650" width="1200" height="2455">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-tint)"/></mask>
+  <g id="continuous">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-edge)"/>
+    <rect y="650" width="1200" height="2455" fill="url(#flow-paper)" mask="url(#flow-m-entry)"/>
+    <rect y="650" width="1200" height="2455" fill="#ffdfed" mask="url(#flow-m-tint)"/>
+    <rect y="650" width="1200" height="2455" fill="url(#flow-lines)"/>
+    <use xlink:href="#flow-d1" fill="url(#flow-ribbon)"/>
+    <use xlink:href="#flow-d2" fill="url(#flow-stripe)"/>
+    <g mask="url(#flow-m-ink)">
+      <use xlink:href="#flow-d1" fill="url(#flow-dots)"/><use xlink:href="#flow-d2" fill="url(#flow-dots)"/>
+    </g>
+    <rect y="650" width="1200" height="2455" fill="url(#flow-grid)"/>
+  </g>
+  <path id="flow-d1" d="M287.86 650H611.86L-481.95 3107H-805.95Z"/>
+  <path id="flow-d2" d="M1383 650H1766L672.1 3107H289.1Z"/>
+</defs><use xlink:href="#continuous" y="-2575"/>
   <path d="M0 0H1200V6H0Z M948 6H1200V25H971Z" fill="#292931"/>
-  <g transform="rotate(-13 396 258)">
+  <g class="ring-tilt"><g transform="rotate(-13 396 258)">
     <ellipse cx="396" cy="258" rx="385" ry="133" fill="none" stroke="white" stroke-width="14"/>
     <ellipse cx="396" cy="258" rx="385" ry="133" fill="none" stroke="url(#silver)" stroke-width="10"/>
     <g class="orbit" display="none">
@@ -120,17 +250,76 @@
       <circle r="5" fill="white"/>
     </g>
   </g>
-  <g transform="translate(110 154) rotate(-6) skewX(-19) scale(.875 1.03)">
-    <use xlink:href="#word" y="11" stroke="#ff4e96" stroke-width="30"/>
-    <use xlink:href="#word" y="7" stroke="#272531" stroke-width="28"/>
-    <use xlink:href="#word" stroke="white" stroke-width="22"/>
-    <use xlink:href="#word" stroke="#292735" stroke-width="13"/>
-    <use xlink:href="#word" fill="url(#gloss)" stroke="#fff4fc" stroke-width="3"/>
+  </g><g transform="translate(110 154) rotate(-6) skewX(-19) scale(.875 1.03)">
+    <g class="logo-copy" fill-rule="evenodd" stroke-linejoin="round" transform="translate(0 11)" stroke="#ff4e96" stroke-width="30">
+      <path style="--lag:0s;--pivot:88px 152px;--rise:-16px;--angle:-2deg" d="M0 0H61V122Q61 150 88 150T115 122V0H176V123Q176 201 87 201Q0 201 0 123Z"/>
+      <path style="--lag:.24s;--pivot:260px 155px;--rise:-18px;--angle:-1deg" d="M186 55H242V71Q258 51 288 51Q335 51 335 105V197H277V115
+               Q277 96 262 96Q243 96 243 119V197H186Z"/>
+      <path style="--lag:.48s;--pivot:423px 156px;--rise:-17px;--angle:1deg" d="M446 55H502V197H446V181Q432 201 403 201Q343 201 343 128Q343 51 404 51Q431 51 446 70Z
+               M446 126Q446 96 424 96T402 126T424 156T446 126Z"/>
+      <path style="--lag:.72s;--pivot:566px 158px;--rise:-7px;--angle:-.5deg" d="M612 55H669V175Q669 250 582 250L92 235Q347 209 579 209Q613 209 613 181V174
+               Q595 194 569 194Q510 194 510 123Q510 51 570 51Q598 51 612 69Z
+               M613 123Q613 96 591 96T569 123T591 150T613 123Z"/>
+      <path style="--lag:.96s;--pivot:705px 156px;--rise:-10px;--angle:1.5deg" d="M680 55H738V197H680Z"/>
+      <path class="spark-dot" d="M709 -26L719 -1L747 1L725 18L732 45L709 30L686 45L693 18L671 1L699 -1Z"/>
+    </g>
+    <g class="logo-copy" fill-rule="evenodd" stroke-linejoin="round" transform="translate(0 7)" stroke="#272531" stroke-width="28">
+      <path style="--lag:0s;--pivot:88px 152px;--rise:-16px;--angle:-2deg" d="M0 0H61V122Q61 150 88 150T115 122V0H176V123Q176 201 87 201Q0 201 0 123Z"/>
+      <path style="--lag:.24s;--pivot:260px 155px;--rise:-18px;--angle:-1deg" d="M186 55H242V71Q258 51 288 51Q335 51 335 105V197H277V115
+               Q277 96 262 96Q243 96 243 119V197H186Z"/>
+      <path style="--lag:.48s;--pivot:423px 156px;--rise:-17px;--angle:1deg" d="M446 55H502V197H446V181Q432 201 403 201Q343 201 343 128Q343 51 404 51Q431 51 446 70Z
+               M446 126Q446 96 424 96T402 126T424 156T446 126Z"/>
+      <path style="--lag:.72s;--pivot:566px 158px;--rise:-7px;--angle:-.5deg" d="M612 55H669V175Q669 250 582 250L92 235Q347 209 579 209Q613 209 613 181V174
+               Q595 194 569 194Q510 194 510 123Q510 51 570 51Q598 51 612 69Z
+               M613 123Q613 96 591 96T569 123T591 150T613 123Z"/>
+      <path style="--lag:.96s;--pivot:705px 156px;--rise:-10px;--angle:1.5deg" d="M680 55H738V197H680Z"/>
+      <path class="spark-dot" d="M709 -26L719 -1L747 1L725 18L732 45L709 30L686 45L693 18L671 1L699 -1Z"/>
+    </g>
+    <g class="logo-copy" fill-rule="evenodd" stroke-linejoin="round" stroke="white" stroke-width="22">
+      <path style="--lag:0s;--pivot:88px 152px;--rise:-16px;--angle:-2deg" d="M0 0H61V122Q61 150 88 150T115 122V0H176V123Q176 201 87 201Q0 201 0 123Z"/>
+      <path style="--lag:.24s;--pivot:260px 155px;--rise:-18px;--angle:-1deg" d="M186 55H242V71Q258 51 288 51Q335 51 335 105V197H277V115
+               Q277 96 262 96Q243 96 243 119V197H186Z"/>
+      <path style="--lag:.48s;--pivot:423px 156px;--rise:-17px;--angle:1deg" d="M446 55H502V197H446V181Q432 201 403 201Q343 201 343 128Q343 51 404 51Q431 51 446 70Z
+               M446 126Q446 96 424 96T402 126T424 156T446 126Z"/>
+      <path style="--lag:.72s;--pivot:566px 158px;--rise:-7px;--angle:-.5deg" d="M612 55H669V175Q669 250 582 250L92 235Q347 209 579 209Q613 209 613 181V174
+               Q595 194 569 194Q510 194 510 123Q510 51 570 51Q598 51 612 69Z
+               M613 123Q613 96 591 96T569 123T591 150T613 123Z"/>
+      <path style="--lag:.96s;--pivot:705px 156px;--rise:-10px;--angle:1.5deg" d="M680 55H738V197H680Z"/>
+      <path class="spark-dot" d="M709 -26L719 -1L747 1L725 18L732 45L709 30L686 45L693 18L671 1L699 -1Z"/>
+    </g>
+    <g class="logo-copy" fill-rule="evenodd" stroke-linejoin="round" stroke="#292735" stroke-width="13">
+      <path style="--lag:0s;--pivot:88px 152px;--rise:-16px;--angle:-2deg" d="M0 0H61V122Q61 150 88 150T115 122V0H176V123Q176 201 87 201Q0 201 0 123Z"/>
+      <path style="--lag:.24s;--pivot:260px 155px;--rise:-18px;--angle:-1deg" d="M186 55H242V71Q258 51 288 51Q335 51 335 105V197H277V115
+               Q277 96 262 96Q243 96 243 119V197H186Z"/>
+      <path style="--lag:.48s;--pivot:423px 156px;--rise:-17px;--angle:1deg" d="M446 55H502V197H446V181Q432 201 403 201Q343 201 343 128Q343 51 404 51Q431 51 446 70Z
+               M446 126Q446 96 424 96T402 126T424 156T446 126Z"/>
+      <path style="--lag:.72s;--pivot:566px 158px;--rise:-7px;--angle:-.5deg" d="M612 55H669V175Q669 250 582 250L92 235Q347 209 579 209Q613 209 613 181V174
+               Q595 194 569 194Q510 194 510 123Q510 51 570 51Q598 51 612 69Z
+               M613 123Q613 96 591 96T569 123T591 150T613 123Z"/>
+      <path style="--lag:.96s;--pivot:705px 156px;--rise:-10px;--angle:1.5deg" d="M680 55H738V197H680Z"/>
+      <path class="spark-dot" d="M709 -26L719 -1L747 1L725 18L732 45L709 30L686 45L693 18L671 1L699 -1Z"/>
+    </g>
+    <g class="logo-copy" fill-rule="evenodd" stroke-linejoin="round" fill="url(#gloss)" stroke="#fff4fc" stroke-width="3">
+      <path style="--lag:0s;--pivot:88px 152px;--rise:-16px;--angle:-2deg" d="M0 0H61V122Q61 150 88 150T115 122V0H176V123Q176 201 87 201Q0 201 0 123Z"/>
+      <path style="--lag:.24s;--pivot:260px 155px;--rise:-18px;--angle:-1deg" d="M186 55H242V71Q258 51 288 51Q335 51 335 105V197H277V115
+               Q277 96 262 96Q243 96 243 119V197H186Z"/>
+      <path style="--lag:.48s;--pivot:423px 156px;--rise:-17px;--angle:1deg" d="M446 55H502V197H446V181Q432 201 403 201Q343 201 343 128Q343 51 404 51Q431 51 446 70Z
+               M446 126Q446 96 424 96T402 126T424 156T446 126Z"/>
+      <path style="--lag:.72s;--pivot:566px 158px;--rise:-7px;--angle:-.5deg" d="M612 55H669V175Q669 250 582 250L92 235Q347 209 579 209Q613 209 613 181V174
+               Q595 194 569 194Q510 194 510 123Q510 51 570 51Q598 51 612 69Z
+               M613 123Q613 96 591 96T569 123T591 150T613 123Z"/>
+      <path style="--lag:.96s;--pivot:705px 156px;--rise:-10px;--angle:1.5deg" d="M680 55H738V197H680Z"/>
+      <path class="spark-dot" d="M709 -26L719 -1L747 1L725 18L732 45L709 30L686 45L693 18L671 1L699 -1Z"/>
+    </g>
     <g class="motion-only" mask="url(#lettering)" fill="white">
-      <path class="polish" opacity=".52" d="M-152 -30H-66L-151 254H-237Z M-44 -30H-26L-111 254H-129Z"/>
+      <path class="polish" opacity=".7" d="M-152 -30H-66L-151 254H-237Z M-44 -30H-26L-111 254H-129Z"/>
     </g>
   </g>
-  <g class="stars">
+  <g class="motion-only">
+    <g transform="translate(661 56) scale(.55)"><g class="spark-burst"><use xlink:href="#flash" fill="#f33884"/></g></g>
+    <g transform="translate(637 80) scale(.32)"><g class="spark-burst" style="animation-delay:.11s"><use xlink:href="#flash" fill="white"/></g></g>
+    <g transform="translate(791 98) scale(.47)"><g class="spark-burst" style="animation-delay:.17s"><use xlink:href="#flash" fill="white"/></g></g>
+    </g><g class="stars">
     <g transform="translate(147 151) rotate(12) scale(1.1)"><use xlink:href="#flash" fill="white"/></g>
     <g transform="translate(73 111) scale(.56)"><use xlink:href="#flash" fill="#ff438c" style="animation-delay:-.6s"/></g>
     <g transform="translate(540 341) scale(.77)"><use xlink:href="#flash" fill="white" style="animation-delay:-1.2s"/></g>

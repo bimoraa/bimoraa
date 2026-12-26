@@ -11,6 +11,22 @@ import render_profile as card
 
 
 class ProfileTests(unittest.TestCase):
+    def test_background_continues_across_readme_panels(self):
+        offset = 0
+        for name in ("profile.svg", "weekly-boss.svg", "unagi-finale.svg"):
+            with self.subTest(name=name):
+                root = ElementTree.parse(card.profile.with_name(name)).getroot()
+                self.assertIsNotNone(root.find(".//*[@id='continuous']"))
+                uses = root.findall(".//{*}use[@{http://www.w3.org/1999/xlink}href='#continuous']")
+                self.assertEqual(len(uses), 1)
+                self.assertEqual(int(uses[0].get("y", 0)), -offset)
+                dividers = [
+                    path for path in root.findall(".//{*}path")
+                    if path.get("d", "").startswith(("M0 0H1200V6H0Z", "M0 675H1200V681H0Z"))
+                ]
+                self.assertEqual(len(dividers), 3 if name == "profile.svg" else 1)
+                offset += int(root.get("height"))
+
     def test_weekly_boss_resets_on_monday_and_spans_new_year(self):
         sunday = date(2026, 12, 27)
         monday = sunday + timedelta(days=1)
@@ -39,6 +55,7 @@ class ProfileTests(unittest.TestCase):
                 self.assertAlmostEqual(width, .52 if count == 999 else 0)
                 self.assertNotIn("<script", output)
                 ids = {node.get("id") for node in svg.iter()}
+                self.assertTrue({"continuous", "companion", "pet-clover"} <= ids)
                 for use in svg.iter("{http://www.w3.org/2000/svg}use"):
                     self.assertIn(use.get("{http://www.w3.org/1999/xlink}href")[1:], ids)
 
@@ -166,6 +183,7 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("demo-project", output)
         self.assertNotIn("hidden-repo", output)
         self.assertEqual(output.split(card.marker)[0], source.split(card.marker)[0])
+        self.assertEqual(output.split(card.overlay_marker)[1], source.split(card.overlay_marker)[1])
         self.assertEqual(card.render(output, stats, totals), output)
 
         names = ["MacHooSDK", "lua-aegis", "an-extra-long-project-name"]
@@ -173,6 +191,8 @@ class ProfileTests(unittest.TestCase):
         svg = ElementTree.fromstring(card.render(source, stats, totals))
         self.assertEqual(len(svg.findall(".//*[@id='ian-reaction']")), 1)
         self.assertEqual(svg.find(".//*[@id='ian-reaction']").get("data-mood"), "calm")
+        for element_id in ("continuous", "companion", "ian-badge"):
+            self.assertEqual(len(svg.findall(f".//*[@id='{element_id}']")), 1)
         panel = svg.find(".//*[@id='achievements']")
         self.assertEqual(len(panel.findall(".//*[@data-state='unlocked']")), 1)
         self.assertEqual(len(panel.findall(".//*[@data-state='locked']")), 4)
@@ -185,12 +205,23 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual("".join(t.text for t in labels if t.text != "—"), "".join(names))
         self.assertFalse(any("textLength" in t.attrib for t in labels[:4]))
 
+    def test_language_portrait_stops_at_projects_divider(self):
+        root = ElementTree.parse(card.profile).getroot()
+        panel = root.find(".//*[@id='languages']")
+        self.assertEqual(panel.get("clip-path"), "url(#language-panel)")
+        bounds = root.find(".//*[@id='language-panel']/{*}rect")
+        self.assertEqual(int(bounds.get("height")), 1625 - 1150)
+
     def test_project_portrait_fits_panel(self):
-        panel = ElementTree.parse(card.profile).find(".//*[@id='repos']")
-        photo = panel.find(".//{*}image")
-        for pos, size in [("x", "width"), ("y", "height")]:
-            edge = float(photo.get(pos, 0)) + float(photo.get(size))
-            self.assertLessEqual(edge, float(panel.find("{*}rect").get(size)))
+        root = ElementTree.parse(card.profile).getroot()
+        panel = root.find(".//*[@id='repos']")
+        photo = panel.find("./{*}image")
+        self.assertEqual(panel.get("transform"), "translate(0 1625)")
+        for pos, size, offset in [("x", "width", 0), ("y", "height", 1625)]:
+            start = float(photo.get(pos, 0))
+            edge = start + float(photo.get(size))
+            self.assertGreaterEqual(start, 0)
+            self.assertLessEqual(edge + offset, float(root.get(size)))
 
     def test_empty_week_uses_neutral_cells_without_future_dates(self):
         lines = []

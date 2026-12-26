@@ -63,7 +63,7 @@
 @keyframes shadow{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.82)}}
 @keyframes float{0%,100%{transform:translateY(4px)}47%{transform:translateY(-6px)}52%{transform:translateY(-5px)}55%{transform:translate(12px,-7px)}60%{transform:translate(-3px,-4px)}68%{transform:translateY(-2px)}}
 @keyframes strike{0%,51%,60%,100%{opacity:0}52%{opacity:1;transform:scale(.7)}55%{opacity:1;transform:scale(1)}58%{opacity:.5;transform:scale(1.1)}}
-@keyframes bolt{0%,35%{opacity:0;transform:scale(0)}36%{opacity:1;transform:scale(.65)}52%{opacity:1;transform:translate(456px,-67px)}53%,100%{opacity:0;transform:translate(459px,-67px)}}
+@keyframes bolt{0%,35%{opacity:0;transform:scale(0)}36%{opacity:1;transform:scale(.65)}52%{opacity:1;transform:translate(342px,-104px)}53%,100%{opacity:0;transform:translate(345px,-104px)}}
 .cleared .boss,.cleared .shadow,.cleared .wings{animation:none}
 .cleared .fighting-only,.fighting .cleared-only{display:none}
 </style>
@@ -72,10 +72,94 @@
       <circle cx="4" cy="4" r="1.7" fill="#fff" opacity=".74"/>
     </pattern>
   </defs>
-  <rect width="1200" height="475" fill="url(#panel)" transform="translate(1200 0) scale(-1 1)"/>
-  <path d="M743 0H1200L988 475H531Z" fill="#ffa4c9" opacity=".47"/>
-  <path d="M641 228H1086L976 475H531Z" fill="url(#screen)"/>
-  <rect width="1200" height="475" fill="url(#grid)"/>
+
+<defs>
+  <linearGradient id="flow-edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1192.28" y2="688.36">
+  <stop offset="0" stop-color="#d9d9df" stop-opacity="1"/>
+<stop offset="0.47" stop-color="#fafafb" stop-opacity="1"/>
+<stop offset="0.8" stop-color="#ebebee" stop-opacity="1"/>
+<stop offset="1" stop-color="#d1d0d6" stop-opacity="1"/>
+</linearGradient>
+  <linearGradient id="flow-paper" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+  <stop offset="0" stop-color="#e6e6eb" stop-opacity="1"/>
+<stop offset="0.37" stop-color="#faf9fc" stop-opacity="1"/>
+<stop offset="0.68" stop-color="#f8f7fa" stop-opacity="1"/>
+<stop offset="1" stop-color="#e6e6ec" stop-opacity="1"/>
+</linearGradient>
+  <linearGradient id="flow-entry" gradientUnits="userSpaceOnUse" x1="0" y1="650" x2="0" y2="920">
+  <stop offset="0" stop-color="white" stop-opacity="0"/>
+<stop offset="0.09" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="1"/>
+</linearGradient>
+  <linearGradient id="flow-glaze" gradientUnits="userSpaceOnUse" x1="0" y1="650" x2="0" y2="675">
+  <stop offset="0" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="1"/>
+</linearGradient>
+  <linearGradient id="flow-ribbon" gradientUnits="userSpaceOnUse" x1="0" y1="675" x2="0" y2="1625">
+  <stop offset="0" stop-color="#fb8bb3" stop-opacity="1"/>
+<stop offset="0.065" stop-color="#ffa3ca" stop-opacity="0.47"/>
+<stop offset="0.18" stop-color="#ffbad4" stop-opacity="0.18"/>
+<stop offset="0.37" stop-color="#ffbad4" stop-opacity="0.18"/>
+<stop offset="0.6" stop-color="#ffb5d1" stop-opacity="0.64"/>
+<stop offset="1" stop-color="#ff85ba" stop-opacity="0.62"/>
+</linearGradient>
+  <linearGradient id="flow-stripe" gradientUnits="userSpaceOnUse" x1="0" y1="1050" x2="0" y2="3105">
+  <stop offset="0" stop-color="#ffc4dc" stop-opacity="0.24"/>
+<stop offset="0.28" stop-color="#ffa8cd" stop-opacity="0.58"/>
+<stop offset="0.52" stop-color="#ff93bb" stop-opacity="0.58"/>
+<stop offset="0.72" stop-color="#ffc1da" stop-opacity="0.6"/>
+<stop offset="0.84" stop-color="#ffb1d5" stop-opacity="0.62"/>
+<stop offset="1" stop-color="#ff70af" stop-opacity="0.95"/>
+</linearGradient>
+  <linearGradient id="flow-tint" gradientUnits="userSpaceOnUse" x1="0" y1="655" x2="0" y2="3105">
+  <stop offset="0" stop-color="white" stop-opacity="0"/>
+<stop offset="0.17" stop-color="white" stop-opacity="0.25"/>
+<stop offset="0.36" stop-color="white" stop-opacity="0.03"/>
+<stop offset="0.62" stop-color="white" stop-opacity="0.17"/>
+<stop offset="1" stop-color="white" stop-opacity="0.25"/>
+</linearGradient>
+  <linearGradient id="flow-ink" gradientUnits="userSpaceOnUse" x1="0" y1="675" x2="0" y2="3105">
+  <stop offset="0" stop-color="white" stop-opacity="0.85"/>
+<stop offset="0.07" stop-color="white" stop-opacity="0"/>
+<stop offset="0.24" stop-color="white" stop-opacity="0"/>
+<stop offset="0.4" stop-color="white" stop-opacity="0.3"/>
+<stop offset="0.55" stop-color="white" stop-opacity="0.06"/>
+<stop offset="0.734" stop-color="white" stop-opacity="0.68"/>
+<stop offset="0.8" stop-color="white" stop-opacity="0.18"/>
+<stop offset="1" stop-color="white" stop-opacity="0.9"/>
+</linearGradient>
+  <pattern id="flow-grid" patternUnits="userSpaceOnUse" width="25" height="25">
+    <path d="M.5 0V25M0 .5H25" fill="none" stroke="white" opacity=".53"/>
+  </pattern>
+  <pattern id="flow-dots" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="skewX(-24)">
+    <circle cx="3" cy="3" r="1.35" fill="white" opacity=".66"/>
+  </pattern>
+  <pattern id="flow-lines" patternUnits="userSpaceOnUse" width="600" height="346.41">
+    <path d="M0 135L233.827 0M233.827 346.41L600 135M0 308.205L533.827 0M533.827 346.41L600 308.205" stroke="#292736" stroke-width="1" opacity=".04"/>
+  </pattern>
+  <mask id="flow-m-entry" maskUnits="userSpaceOnUse" x="0" y="650" width="1200" height="2455">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-entry)"/></mask>
+<mask id="flow-m-glaze" maskUnits="userSpaceOnUse" x="0" y="650" width="1200" height="2455">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-glaze)"/></mask>
+<mask id="flow-m-ink" maskUnits="userSpaceOnUse" x="0" y="650" width="1200" height="2455">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-ink)"/></mask>
+<mask id="flow-m-tint" maskUnits="userSpaceOnUse" x="0" y="650" width="1200" height="2455">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-tint)"/></mask>
+  <g id="continuous">
+    <rect y="650" width="1200" height="2455" fill="url(#flow-edge)"/>
+    <rect y="650" width="1200" height="2455" fill="url(#flow-paper)" mask="url(#flow-m-entry)"/>
+    <rect y="650" width="1200" height="2455" fill="#ffdfed" mask="url(#flow-m-tint)"/>
+    <rect y="650" width="1200" height="2455" fill="url(#flow-lines)"/>
+    <use xlink:href="#flow-d1" fill="url(#flow-ribbon)"/>
+    <use xlink:href="#flow-d2" fill="url(#flow-stripe)"/>
+    <g mask="url(#flow-m-ink)">
+      <use xlink:href="#flow-d1" fill="url(#flow-dots)"/><use xlink:href="#flow-d2" fill="url(#flow-dots)"/>
+    </g>
+    <rect y="650" width="1200" height="2455" fill="url(#flow-grid)"/>
+  </g>
+  <path id="flow-d1" d="M287.86 650H611.86L-481.95 3107H-805.95Z"/>
+  <path id="flow-d2" d="M1383 650H1766L672.1 3107H289.1Z"/>
+</defs><use xlink:href="#continuous" y="-2100"/>
   <path transform="translate(48 108) scale(1)"
     d="M0 -25Q2 -3 16 0Q2 3 0 25Q-2 3 -16 0Q-2 -3 0 -25" fill="#fa3984"/>
 <path transform="translate(68 132) scale(0.48)"
@@ -90,6 +174,7 @@
     d="M0 -25Q2 -3 16 0Q2 3 0 25Q-2 3 -16 0Q-2 -3 0 -25" fill="#fff"/>
 <ellipse cx="942" cy="363" rx="168" ry="20" fill="#fff" opacity=".7"/>
     <ellipse cx="942" cy="363" rx="157" ry="16" fill="#ffc5df" stroke="#ff579b" stroke-width="2"/>
+
 <path fill="#292931" d="M0 0H1200V6H0ZM948 6H1200V25H971Z" />
 <g transform="translate(453 6) scale(-.642 .642)">
 <image width="736" height="736" clip-path="url(#ian-fighter)" xlink:href="data:image/png;base64,$fighter"/>
@@ -179,12 +264,10 @@
 <use xlink:href="#versus"/>
 </g>
 </g>
- <g transform="translate(346 333)">
+ <g transform="translate(460 370)">
 <g class="bolt">
- <path fill="#f12d72" d="M-40 -7H-10V-13H6V-9H14V-4H19V4H14V9H6V13H-10V7H-40L-20 0Z" />
- <path fill="#ffe676" d="M-27 -3H-7V-8H5V-4H11V4H5V8H-7V3H-27L-12 0Z" />
- <rect x="-2" y="-4" width="9" height="8" fill="white" />
-</g>
+ <path fill="#73bc73" d="M-48 0H0V6H-48ZM-30 -8H-10V-5H-30ZM-31 11H-5V14H-31Z"/>
+ <g transform="translate(-20 -20) scale(4)"><use xlink:href="#pet-clover" class=""/></g><g transform="translate(-42 -17) scale(2)"><use xlink:href="#pet-spark" class=""/></g></g>
 </g>
  <g transform="translate(802 266)">
 <g class="strike">
@@ -365,4 +448,65 @@ $hp_digits
 <text x="744" y="38" font-size="$count_size" fill="#fdfbff" text-anchor="end" letter-spacing=".65">
 <tspan fill="#ff95bf">$count</tspan> $unit</text>
 </g>
-</svg>
+<defs><g id="pet-body"><path fill="#593929" d="M14 -1h4v1h-4ZM12 0h2v1h-2ZM18 0h2v1h-2ZM11 1h1v1h-1ZM20 1h1v1h-1ZM11 2h1v1h-1ZM20 2h1v1h-1ZM9 3h3v1h-3ZM20 3h3v1h-3ZM7 4h2v1h-2ZM23 4h2v1h-2ZM6 5h1v1h-1ZM25 5h1v1h-1ZM5 6h1v1h-1ZM26 6h1v1h-1ZM4 7h1v1h-1ZM27 7h1v1h-1ZM3 8h1v1h-1ZM28 8h1v1h-1ZM2 9h1v1h-1ZM29 9h1v1h-1ZM2 10h1v1h-1ZM29 10h1v1h-1ZM1 11h1v1h-1ZM30 11h1v1h-1ZM1 12h1v1h-1ZM30 12h1v1h-1ZM1 13h1v1h-1ZM30 13h1v1h-1ZM1 14h1v1h-1ZM30 14h1v1h-1ZM1 15h1v1h-1ZM30 15h1v1h-1ZM1 16h1v1h-1ZM30 16h1v1h-1ZM2 17h1v1h-1ZM29 17h1v1h-1ZM2 18h1v1h-1ZM29 18h1v1h-1ZM3 19h1v1h-1ZM28 19h1v1h-1ZM3 20h1v1h-1ZM28 20h1v1h-1ZM2 21h1v1h-1ZM29 21h1v1h-1ZM1 22h1v1h-1ZM30 22h1v1h-1ZM1 23h1v1h-1ZM30 23h1v1h-1ZM0 24h1v1h-1ZM31 24h1v1h-1ZM0 25h1v1h-1ZM31 25h1v1h-1ZM0 26h1v1h-1ZM31 26h1v1h-1ZM-1 27h1v1h-1ZM32 27h1v1h-1ZM-1 28h1v1h-1ZM32 28h1v1h-1ZM-1 29h1v1h-1ZM32 29h1v1h-1ZM-1 30h1v1h-1ZM32 30h1v1h-1ZM0 31h1v1h-1ZM31 31h1v1h-1ZM0 32h1v1h-1ZM31 32h1v1h-1ZM1 33h1v1h-1ZM30 33h1v1h-1ZM2 34h1v1h-1ZM29 34h1v1h-1ZM3 35h2v1h-2ZM27 35h2v1h-2ZM5 36h2v1h-2ZM25 36h2v1h-2ZM7 37h3v1h-3ZM22 37h3v1h-3ZM10 38h12v1h-12Z"/><path fill="#fffdf1" d="M14 0h1v1h-1ZM12 1h1v1h-1ZM12 2h1v1h-1ZM12 3h1v1h-1ZM9 4h1v1h-1ZM7 5h1v1h-1ZM6 6h1v1h-1ZM5 7h1v1h-1ZM4 8h1v1h-1ZM3 9h1v1h-1ZM3 10h1v1h-1Z"/><path fill="#fff1d9" d="M15 0h2v1h-2ZM13 1h6v1h-6ZM13 2h6v1h-6ZM13 3h6v1h-6ZM10 4h12v1h-12ZM8 5h16v1h-16ZM7 6h18v1h-18ZM6 7h20v1h-20ZM5 8h22v1h-22ZM4 9h24v1h-24ZM4 10h24v1h-24ZM2 11h27v1h-27ZM2 12h27v1h-27ZM2 13h27v1h-27ZM2 14h27v1h-27ZM2 15h27v1h-27ZM2 16h27v1h-27ZM3 17h25v1h-25ZM3 18h25v1h-25ZM4 19h23v1h-23ZM4 20h23v1h-23ZM3 21h25v1h-25ZM2 22h27v1h-27ZM2 23h27v1h-27ZM1 24h29v1h-29ZM1 25h29v1h-29ZM1 26h29v1h-29ZM0 27h31v1h-31ZM0 28h31v1h-31ZM0 29h31v1h-31ZM0 30h31v1h-31ZM1 31h29v1h-29ZM1 32h29v1h-29ZM2 33h27v1h-27ZM3 34h25v1h-25ZM5 35h21v1h-21Z"/><path fill="#ffe8c5" d="M17 0h1v1h-1ZM19 1h1v1h-1ZM19 2h1v1h-1ZM19 3h1v1h-1ZM22 4h1v1h-1ZM24 5h1v1h-1ZM25 6h1v1h-1ZM26 7h1v1h-1ZM27 8h1v1h-1ZM28 9h1v1h-1ZM28 10h1v1h-1ZM29 11h1v1h-1ZM29 12h1v1h-1ZM29 13h1v1h-1ZM29 14h1v1h-1ZM29 15h1v1h-1ZM7 36h18v1h-18Z"/><path fill="#f4d2ad" d="M29 16h1v1h-1ZM28 17h1v1h-1ZM28 18h1v1h-1ZM27 19h1v1h-1ZM27 20h1v1h-1ZM28 21h1v1h-1ZM29 22h1v1h-1ZM29 23h1v1h-1ZM30 24h1v1h-1ZM30 25h1v1h-1ZM30 26h1v1h-1ZM31 27h1v1h-1ZM31 28h1v1h-1ZM31 29h1v1h-1ZM31 30h1v1h-1ZM30 31h1v1h-1ZM30 32h1v1h-1ZM29 33h1v1h-1ZM28 34h1v1h-1ZM26 35h1v1h-1ZM10 37h12v1h-12Z"/></g>
+<g id="pet-feet"><path fill="#593929" d="M5 35h10v1h-10ZM17 35h10v1h-10ZM4 36h1v1h-1ZM15 36h2v1h-2ZM27 36h1v1h-1ZM3 37h1v1h-1ZM28 37h1v1h-1ZM3 38h1v1h-1ZM28 38h1v1h-1ZM3 39h1v1h-1ZM15 39h2v1h-2ZM28 39h1v1h-1ZM3 40h1v1h-1ZM14 40h1v1h-1ZM17 40h1v1h-1ZM28 40h1v1h-1ZM4 41h1v1h-1ZM12 41h2v1h-2ZM18 41h2v1h-2ZM27 41h1v1h-1ZM5 42h7v1h-7ZM20 42h7v1h-7Z"/><path fill="#f4d2ad" d="M5 36h10v1h-10ZM17 36h10v1h-10ZM4 37h24v1h-24ZM4 38h24v1h-24ZM4 39h11v1h-11ZM17 39h11v1h-11ZM5 40h8v1h-8ZM19 40h8v1h-8Z"/><path fill="#e4b385" d="M4 40h1v1h-1ZM13 40h1v1h-1ZM18 40h1v1h-1ZM27 40h1v1h-1ZM5 41h7v1h-7ZM20 41h7v1h-7Z"/></g>
+<g id="pet-pace"><path fill="#593929" d="M3 34h11v1h-11ZM18 34h7v1h-7ZM28 34h3v1h-3ZM2 35h1v1h-1ZM14 35h1v1h-1ZM17 35h1v1h-1ZM25 35h3v1h-3ZM31 35h1v1h-1ZM1 36h1v1h-1ZM14 36h1v1h-1ZM17 36h1v1h-1ZM32 36h1v1h-1ZM0 37h1v1h-1ZM11 37h3v1h-3ZM17 37h1v1h-1ZM32 37h1v1h-1ZM1 38h1v1h-1ZM8 38h3v1h-3ZM17 38h1v1h-1ZM32 38h1v1h-1ZM2 39h6v1h-6ZM18 39h1v1h-1ZM31 39h1v1h-1ZM19 40h1v1h-1ZM30 40h1v1h-1ZM20 41h2v1h-2ZM28 41h2v1h-2ZM22 42h6v1h-6Z"/><path fill="#e4b385" d="M3 35h6v1h-6ZM2 36h1v1h-1ZM1 37h1v1h-1ZM2 38h6v1h-6ZM20 40h1v1h-1ZM29 40h1v1h-1ZM22 41h6v1h-6Z"/><path fill="#f4d2ad" d="M9 35h5v1h-5ZM18 35h7v1h-7ZM28 35h3v1h-3ZM3 36h11v1h-11ZM18 36h14v1h-14ZM2 37h9v1h-9ZM18 37h1v1h-1ZM31 37h1v1h-1ZM18 38h1v1h-1ZM31 38h1v1h-1ZM19 39h2v1h-2ZM29 39h2v1h-2ZM21 40h8v1h-8Z"/><path fill="#ffe8c5" d="M19 37h12v1h-12ZM19 38h12v1h-12ZM21 39h8v1h-8Z"/></g>
+<g id="pet-cheeks"><path fill="#f7b9ad" d="M6 15h2v1h-2ZM24 15h2v1h-2ZM6 16h2v1h-2ZM24 16h2v1h-2ZM6 17h2v1h-2ZM24 17h2v1h-2Z"/><path fill="#ffd6c4" d="M5 16h1v1h-1ZM8 16h1v1h-1ZM23 16h1v1h-1ZM26 16h1v1h-1ZM5 17h1v1h-1ZM8 17h1v1h-1ZM23 17h1v1h-1ZM26 17h1v1h-1ZM6 18h2v1h-2ZM24 18h2v1h-2Z"/></g>
+<g id="pet-eyes"><path fill="#69432e" d="M8 11h2v1h-2ZM22 11h2v1h-2ZM7 12h1v1h-1ZM10 12h1v1h-1ZM21 12h1v1h-1ZM24 12h1v1h-1Z"/><path fill="#593929" d="M8 12h2v1h-2ZM22 12h2v1h-2ZM7 13h4v1h-4ZM21 13h4v1h-4ZM8 14h2v1h-2ZM22 14h2v1h-2Z"/></g>
+<g id="pet-smile"><path fill="#593929" d="M13 14h1v1h-1ZM16 14h1v1h-1ZM19 14h1v1h-1ZM13 15h1v1h-1ZM16 15h1v1h-1ZM19 15h1v1h-1ZM14 16h2v1h-2ZM17 16h2v1h-2Z"/></g>
+<g id="pet-blink"><path fill="#593929" d="M8 14h3v1h-3ZM21 14h3v1h-3Z"/></g>
+<g id="pet-closed"><path fill="#593929" d="M7 14h1v1h-1ZM11 14h1v1h-1ZM20 14h1v1h-1ZM24 14h1v1h-1ZM8 15h3v1h-3ZM21 15h3v1h-3Z"/></g>
+<g id="pet-happy"><path fill="#593929" d="M8 12h3v1h-3ZM21 12h3v1h-3ZM7 13h1v1h-1ZM11 13h1v1h-1ZM20 13h1v1h-1ZM24 13h1v1h-1Z"/></g>
+<g id="pet-angry"><path fill="#593929" d="M7 11h2v1h-2ZM23 11h2v1h-2ZM8 12h2v1h-2ZM22 12h2v1h-2ZM9 13h2v1h-2ZM21 13h2v1h-2ZM9 14h2v1h-2ZM21 14h2v1h-2ZM9 15h2v1h-2ZM21 15h2v1h-2Z"/></g>
+<g id="pet-arms"><path fill="#593929" d="M5 23h1v1h-1ZM10 23h1v1h-1ZM21 23h1v1h-1ZM26 23h1v1h-1ZM5 24h1v1h-1ZM10 24h1v1h-1ZM21 24h1v1h-1ZM26 24h1v1h-1ZM5 25h1v1h-1ZM10 25h1v1h-1ZM21 25h1v1h-1ZM26 25h1v1h-1ZM5 26h1v1h-1ZM10 26h1v1h-1ZM21 26h1v1h-1ZM25 26h1v1h-1ZM6 27h1v1h-1ZM9 27h1v1h-1ZM22 27h1v1h-1ZM24 27h1v1h-1ZM7 28h2v1h-2ZM23 28h1v1h-1Z"/><path fill="#f4d2ad" d="M7 27h2v1h-2ZM23 27h1v1h-1Z"/></g>
+<g id="pet-sling"><path fill="#593929" d="M4 19h2v1h-2ZM4 20h4v1h-4ZM6 21h4v1h-4ZM8 22h4v1h-4ZM10 23h4v1h-4ZM12 24h4v1h-4ZM14 25h4v1h-4ZM16 26h4v1h-4ZM18 27h4v1h-4ZM20 28h4v1h-4ZM22 29h3v1h-3ZM24 30h1v1h-1Z"/></g>
+<g id="pet-clover"><path fill="#593929" d="M1 -1h3v1h-3ZM6 -1h3v1h-3ZM0 0h1v1h-1ZM4 0h2v1h-2ZM9 0h1v1h-1ZM-1 1h1v1h-1ZM10 1h1v1h-1ZM-1 2h1v1h-1ZM10 2h1v1h-1ZM-1 3h1v1h-1ZM10 3h1v1h-1ZM0 4h2v1h-2ZM8 4h2v1h-2ZM0 5h2v1h-2ZM8 5h2v1h-2ZM-1 6h1v1h-1ZM10 6h1v1h-1ZM-1 7h1v1h-1ZM10 7h1v1h-1ZM-1 8h1v1h-1ZM10 8h1v1h-1ZM0 9h1v1h-1ZM4 9h2v1h-2ZM9 9h1v1h-1ZM1 10h3v1h-3ZM6 10h3v1h-3Z"/><path fill="#deefba" d="M1 0h3v1h-3ZM6 0h3v1h-3ZM0 1h2v1h-2ZM6 1h1v1h-1ZM9 1h1v1h-1ZM0 2h1v1h-1ZM0 3h1v1h-1ZM0 6h1v1h-1ZM0 7h1v1h-1Z"/><path fill="#c4dfac" d="M2 1h4v1h-4ZM7 1h2v1h-2ZM1 2h9v1h-9ZM1 3h8v1h-8ZM2 4h6v1h-6ZM2 5h6v1h-6ZM1 6h8v1h-8ZM1 7h8v1h-8ZM1 8h3v1h-3ZM6 8h2v1h-2Z"/><path fill="#99c18a" d="M9 3h1v1h-1ZM9 6h1v1h-1ZM9 7h1v1h-1ZM0 8h1v1h-1ZM4 8h2v1h-2ZM8 8h2v1h-2ZM1 9h3v1h-3ZM6 9h3v1h-3Z"/></g>
+<g id="pet-fist"><path fill="#593929" d="M4 -1h3v1h-3ZM2 0h2v1h-2ZM7 0h1v1h-1ZM0 1h2v1h-2ZM8 1h1v1h-1ZM-1 2h1v1h-1ZM8 2h1v1h-1ZM-1 3h1v1h-1ZM8 3h1v1h-1ZM-1 4h1v1h-1ZM8 4h1v1h-1ZM0 5h2v1h-2ZM7 5h1v1h-1ZM2 6h5v1h-5Z"/><path fill="#fff1d9" d="M4 0h3v1h-3ZM2 1h6v1h-6ZM0 2h7v1h-7ZM0 3h7v1h-7ZM1 4h5v1h-5Z"/><path fill="#ffe8c5" d="M7 2h1v1h-1ZM7 3h1v1h-1ZM0 4h1v1h-1ZM6 4h1v1h-1ZM2 5h1v1h-1Z"/><path fill="#f4d2ad" d="M7 4h1v1h-1ZM3 5h4v1h-4Z"/></g>
+<g id="pet-berry"><path fill="#593929" d="M4 -1h1v1h-1ZM6 -1h1v1h-1ZM2 0h2v1h-2ZM5 0h1v1h-1ZM7 0h2v1h-2ZM1 1h1v1h-1ZM9 1h1v1h-1ZM0 2h1v1h-1ZM9 2h1v1h-1ZM-1 3h1v1h-1ZM10 3h1v1h-1ZM-1 4h1v1h-1ZM10 4h1v1h-1ZM-1 5h1v1h-1ZM10 5h1v1h-1ZM0 6h1v1h-1ZM9 6h1v1h-1ZM0 7h1v1h-1ZM9 7h1v1h-1ZM1 8h1v1h-1ZM8 8h1v1h-1ZM2 9h1v1h-1ZM6 9h2v1h-2ZM3 10h3v1h-3Z"/><path fill="#c4dfac" d="M4 0h1v1h-1ZM6 0h1v1h-1ZM2 1h1v1h-1ZM4 1h3v1h-3ZM8 1h1v1h-1ZM3 2h5v1h-5Z"/><path fill="#99c18a" d="M3 1h1v1h-1ZM7 1h1v1h-1Z"/><path fill="#ff648e" d="M1 2h2v1h-2ZM8 2h1v1h-1ZM0 3h2v1h-2ZM4 3h2v1h-2ZM7 3h3v1h-3ZM0 4h6v1h-6ZM7 4h2v1h-2ZM0 5h1v1h-1ZM2 5h2v1h-2ZM5 5h4v1h-4ZM1 6h2v1h-2ZM4 6h2v1h-2ZM7 6h1v1h-1ZM2 7h5v1h-5ZM3 8h3v1h-3Z"/><path fill="#fffdf1" d="M2 3h1v1h-1Z"/><path fill="#ffcb4a" d="M3 3h1v1h-1ZM6 3h1v1h-1ZM6 4h1v1h-1ZM1 5h1v1h-1ZM4 5h1v1h-1ZM3 6h1v1h-1ZM6 6h1v1h-1Z"/><path fill="#d93164" d="M9 4h1v1h-1ZM9 5h1v1h-1ZM8 6h1v1h-1ZM1 7h1v1h-1ZM7 7h2v1h-2ZM2 8h1v1h-1ZM6 8h2v1h-2ZM3 9h3v1h-3Z"/></g>
+<g id="pet-heart"><path fill="#593929" d="M1 -1h3v1h-3ZM6 -1h3v1h-3ZM0 0h1v1h-1ZM4 0h2v1h-2ZM9 0h1v1h-1ZM-1 1h1v1h-1ZM10 1h1v1h-1ZM-1 2h1v1h-1ZM10 2h1v1h-1ZM-1 3h1v1h-1ZM10 3h1v1h-1ZM0 4h1v1h-1ZM9 4h1v1h-1ZM1 5h1v1h-1ZM8 5h1v1h-1ZM2 6h1v1h-1ZM7 6h1v1h-1ZM3 7h1v1h-1ZM6 7h1v1h-1ZM4 8h2v1h-2Z"/><path fill="#ff648e" d="M1 0h3v1h-3ZM6 0h3v1h-3ZM0 1h1v1h-1ZM2 1h4v1h-4ZM8 1h2v1h-2ZM0 2h1v1h-1ZM2 2h5v1h-5ZM8 2h2v1h-2ZM0 3h9v1h-9ZM2 4h5v1h-5ZM3 5h3v1h-3ZM4 6h1v1h-1Z"/><path fill="#fffdf1" d="M1 1h1v1h-1ZM1 2h1v1h-1Z"/><path fill="#f7b9ad" d="M6 1h2v1h-2ZM7 2h1v1h-1Z"/><path fill="#d93164" d="M9 3h1v1h-1ZM1 4h1v1h-1ZM7 4h2v1h-2ZM2 5h1v1h-1ZM6 5h2v1h-2ZM3 6h1v1h-1ZM5 6h2v1h-2ZM4 7h2v1h-2Z"/></g>
+<g id="pet-spark"><path fill="#f38f35" d="M2 0h1v1h-1ZM0 2h1v1h-1ZM4 2h1v1h-1ZM2 4h1v1h-1Z"/><path fill="#ffcb4a" d="M2 1h1v1h-1ZM1 2h1v1h-1ZM3 2h1v1h-1ZM2 3h1v1h-1Z"/><path fill="#fff3b3" d="M2 2h1v1h-1Z"/></g>
+<g id="pet-xp"><path fill="#593929" d="M7 -1h1v1h-1ZM11 -1h1v1h-1ZM13 -1h1v1h-1ZM16 -1h3v1h-3ZM2 0h1v1h-1ZM6 0h1v1h-1ZM8 0h1v1h-1ZM10 0h1v1h-1ZM12 0h1v1h-1ZM14 0h2v1h-2ZM19 0h1v1h-1ZM1 1h1v1h-1ZM3 1h1v1h-1ZM5 1h1v1h-1ZM8 1h1v1h-1ZM10 1h1v1h-1ZM12 1h1v1h-1ZM14 1h2v1h-2ZM17 1h2v1h-2ZM20 1h1v1h-1ZM0 2h1v1h-1ZM4 2h1v1h-1ZM6 2h1v1h-1ZM8 2h1v1h-1ZM11 2h1v1h-1ZM13 2h1v1h-1ZM15 2h1v1h-1ZM19 2h1v1h-1ZM1 3h1v1h-1ZM3 3h1v1h-1ZM6 3h1v1h-1ZM8 3h1v1h-1ZM10 3h1v1h-1ZM12 3h1v1h-1ZM14 3h2v1h-2ZM17 3h2v1h-2ZM2 4h1v1h-1ZM5 4h1v1h-1ZM9 4h2v1h-2ZM12 4h1v1h-1ZM14 4h2v1h-2ZM17 4h1v1h-1ZM6 5h3v1h-3ZM11 5h1v1h-1ZM13 5h1v1h-1ZM16 5h1v1h-1Z"/><path fill="#ffcb4a" d="M7 0h1v1h-1ZM11 0h1v1h-1ZM13 0h1v1h-1ZM16 0h3v1h-3ZM2 1h1v1h-1ZM6 1h2v1h-2ZM11 1h1v1h-1ZM13 1h1v1h-1ZM16 1h1v1h-1ZM19 1h1v1h-1ZM1 2h3v1h-3ZM7 2h1v1h-1ZM12 2h1v1h-1ZM16 2h3v1h-3ZM2 3h1v1h-1ZM7 3h1v1h-1ZM11 3h1v1h-1ZM13 3h1v1h-1ZM16 3h1v1h-1ZM6 4h3v1h-3ZM11 4h1v1h-1ZM13 4h1v1h-1ZM16 4h1v1h-1Z"/></g>
+<g id="pet-zzz"><path fill="#593929" d="M0 -1h5v1h-5ZM-1 0h1v1h-1ZM5 0h1v1h-1ZM0 1h3v1h-3ZM4 1h1v1h-1ZM1 2h1v1h-1ZM3 2h1v1h-1ZM0 3h1v1h-1ZM2 3h3v1h-3ZM-1 4h1v1h-1ZM5 4h1v1h-1ZM0 5h5v1h-5Z"/><path fill="#fffdf1" d="M0 0h5v1h-5ZM3 1h1v1h-1ZM2 2h1v1h-1ZM1 3h1v1h-1ZM0 4h5v1h-5Z"/></g></defs><style>
+.p-blink,.p-b,.p-xp,.p-pixie{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .p-breathe{animation:pet-rest 1.8s steps(2,end) infinite}
+ .p-float{animation:pet-love 2.8s steps(12,end) infinite}
+ .p-twinkle{animation:pet-flash 1.4s steps(1,end) infinite}
+ .p-open{animation:pet-blink 4s steps(1,end) infinite}
+ .p-blink{animation:pet-shut 4s steps(1,end) infinite}
+ .p-snack{animation:pet-nibble 4.8s steps(3,end) infinite}
+ .p-eat{animation:pet-chew 4.8s steps(2,end) infinite}
+ .p-xp{animation:pet-level 4.8s steps(8,end) infinite}
+ .p-patrol{animation:pet-trip 9.6s linear infinite}
+ .p-bound{animation:pet-hop .4s steps(4,end) infinite}
+ .p-a{animation:pet-alt .4s steps(1,end) infinite}
+ .p-b{animation:pet-alt .4s steps(1,end) -.2s infinite}
+ .p-bag{animation:pet-bag .4s steps(2,end) infinite}
+ .p-turn{animation:pet-turn 9.6s steps(1,end) infinite}
+ .p-nap{animation:pet-rest 2.6s steps(2,end) infinite}
+ .p-snore{animation:pet-love 2.6s steps(9,end) infinite}
+ .p-late{animation-delay:-1.3s}
+ .fighting .p-charge{animation:pet-attack 3.2s steps(3,end) infinite}
+ .fighting .p-cast{animation:pet-cast 3.2s steps(3,end) infinite;transform-origin:27px 32px}
+ .fighting .p-pixie{animation:pet-shine 3.2s steps(3,end) infinite}
+ .fighting .p-punch{animation:pet-paw 3.2s steps(3,end) infinite}
+}
+@keyframes pet-bag{50%{transform:translate(-1px,-2px)}}
+@keyframes pet-rest{0%,100%{transform:translateY(0)}50%{transform:translateY(1px)}}
+@keyframes pet-nibble{0%,28%,46%,100%{transform:none;opacity:1}19%,38%,57%{transform:translate(1px,-3px);opacity:1}58%,93%{opacity:0;transform:translate(1px,-3px)}}
+@keyframes pet-chew{0%,28%,46%,100%{transform:none}19%,38%,57%{transform:translateY(1px)}66%{transform:translateY(-2px)}}
+@keyframes pet-level{0%,57%{opacity:0;transform:translateY(-5px)}62%,83%{opacity:1}90%,100%{opacity:0;transform:translateY(-9px)}}
+@keyframes pet-love{0%{opacity:0;transform:translate(-3px,5px)}16%,76%{opacity:1}96%,100%{opacity:0;transform:translate(2px,-3px)}}
+@keyframes pet-flash{0%,45%,65%,100%{opacity:0}25%,57%{opacity:1}}
+@keyframes pet-alt{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes pet-blink{0%,38%,88%{opacity:1}34%,84%{opacity:0}}
+@keyframes pet-shut{0%,38%,88%{opacity:0}34%,84%{opacity:1}}
+@keyframes pet-trip{0%,100%{transform:translateX(0)}50%{transform:translateX(383px)}}
+@keyframes pet-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pet-turn{0%,100%{transform:none}50%{transform:translateX(32px) scaleX(-1)}}
+@keyframes pet-attack{0%,17%,46%,100%{transform:none}29%,33%{transform:translate(-1px,2px)}36%{transform:translate(1px,-1px)}}
+@keyframes pet-cast{0%,20%,42%,100%{transform:none}32%{transform:scale(1.22)}36%{transform:scale(.85)}}
+@keyframes pet-shine{0%,17%,46%,100%{opacity:0}23%,34%{opacity:1;transform:translateY(-1px)}42%{opacity:.3;transform:translateY(-5px)}}
+@keyframes pet-paw{0%,19%,52%,100%{transform:none}31%{transform:translate(-2px,1px)}36%,41%{transform:translate(4px,-3px)}}
+</style>
+ <g id="companion" shape-rendering="crispEdges"><g transform="translate(396 295) scale(2.37)"><ellipse cx="16" cy="42.5" rx="14" ry="1.6" fill="#573445" opacity=".17"/><use xlink:href="#pet-feet" class=""/><g class="p-charge"><use xlink:href="#pet-body" class=""/><use xlink:href="#pet-sling" class=""/><use xlink:href="#pet-arms" class=""/><g transform="translate(1 0) scale(1)"><use xlink:href="#pet-cheeks" class=""/><use xlink:href="#pet-smile" class=""/><use xlink:href="#pet-angry" class=""/></g><g class="p-cast"><g transform="translate(22 27) scale(1)"><use xlink:href="#pet-clover" class=""/></g></g><g class="p-punch"><g transform="translate(26 20) scale(1)"><use xlink:href="#pet-fist" class=""/></g></g></g><g class="p-pixie"><g transform="translate(33 24) scale(1.5)"><use xlink:href="#pet-spark" class=""/></g><g transform="translate(24 36) scale(1)"><use xlink:href="#pet-spark" class=""/></g></g></g></g></svg>
