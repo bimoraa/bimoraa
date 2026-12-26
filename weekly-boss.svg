@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="475" viewBox="0 0 1200 475" font-family="Arial,sans-serif" font-weight="bold" role="img" class="fighting">
-<title>Ian versus Merge Conflict · 131 of 1000 HP · 869 contributions since 2026-12-21</title>
+<title>Ian versus Merge Conflict · 117 of 1000 HP · 883 contributions since 2026-12-21</title>
 <defs>
 <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
     <path d="M25 0H0V25" fill="none" stroke="#fff" opacity=".75"/>
@@ -321,8 +321,8 @@
 <use x="-32" xlink:href="#digit-0"/>
 <use x="-38" xlink:href="#digit-1"/>
 <use x="-47" xlink:href="#digit-slash"/>
-<use x="-56" xlink:href="#digit-1"/>
-<use x="-62" xlink:href="#digit-3"/>
+<use x="-56" xlink:href="#digit-7"/>
+<use x="-62" xlink:href="#digit-1"/>
 <use x="-68" xlink:href="#digit-1"/>
 </g>
 </g>
@@ -332,9 +332,9 @@
 <rect x="10" y="7" width="526" height="20" fill="#241735" />
 <rect x="13" y="10" width="520" height="14" fill="#5d4975" />
 <g class="hp">
-<rect x="13" y="10" width="68.12" height="14" fill="#ff295b" />
-<rect x="13" y="10" width="68.12" height="4" fill="#ffb582" />
-<rect x="13" y="21" width="68.12" height="3" fill="#d41668" />
+<rect x="13" y="10" width="60.84" height="14" fill="#ff295b" />
+<rect x="13" y="10" width="60.84" height="4" fill="#ffb582" />
+<rect x="13" y="21" width="60.84" height="3" fill="#d41668" />
 </g>
 <rect x="37" y="10" width="3" height="14" fill="#271c3f" />
 <rect x="63" y="10" width="3" height="14" fill="#271c3f" />
@@ -372,6 +372,6 @@
 <text x="269" y="37" font-size="18" fill="#ddc4fb" >21 – 27 DEC</text>
 <rect x="420" y="15" width="2" height="29" fill="#76608c" />
 <text x="744" y="38" font-size="23" fill="#fdfbff" text-anchor="end" letter-spacing=".65">
-<tspan fill="#ff95bf">869</tspan> CONTRIBUTIONS</text>
+<tspan fill="#ff95bf">883</tspan> CONTRIBUTIONS</text>
 </g>
 </svg>
