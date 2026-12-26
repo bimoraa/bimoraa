@@ -8,7 +8,10 @@ on:
     paths:
       - README.md
       - profile.svg
+      - weekly-boss.svg
+      - .github/scripts/weekly-boss.svg.tmpl
       - .github/scripts/render_profile.py
+      - .github/reactions/*.png
       - .github/workflows/metrics.yml
       - tests/unit/test_profile.py
 
@@ -35,12 +38,12 @@ jobs:
         run: python3 .github/scripts/render_profile.py
       - name: Publish changed statistics
         run: |
-          if git diff --quiet -- profile.svg; then
+          git add -- profile.svg weekly-boss.svg
+          if git diff --cached --quiet -- profile.svg weekly-boss.svg; then
             echo "Profile is current"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- profile.svg
           git commit -m "Refresh UNAGI profile statistics"
           git push origin HEAD:main

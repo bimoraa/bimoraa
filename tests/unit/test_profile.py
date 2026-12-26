@@ -1,6 +1,6 @@
 import sys
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree
@@ -11,6 +11,76 @@ import render_profile as card
 
 
 class ProfileTests(unittest.TestCase):
+    def test_weekly_boss_resets_on_monday_and_spans_new_year(self):
+        sunday = date(2026, 12, 27)
+        monday = sunday + timedelta(days=1)
+        activity = [(sunday, 1100), (monday, 0)]
+        output = card.render_boss(activity)
+        self.assertIn("1000 of 1000 HP", output)
+        self.assertIn("28 DEC – 03 JAN", output)
+        activity.extend([(date(2026, 12, 31), 800), (date(2027, 1, 3), 50)])
+        output = card.render_boss(activity)
+        self.assertIn("150 of 1000 HP", output)
+        self.assertIn("850 contributions since 2026-12-28", output)
+        svg = ElementTree.fromstring(output)
+        self.assertEqual(svg.get("class"), "fighting")
+        self.assertEqual(float(svg.find(".//*[@class='hp']/{*}rect").get("width")), 78)
+        self.assertEqual(card.render_boss(activity), output)
+
+    def test_boss_clears_at_threshold_and_preserves_overflow_count(self):
+        for count in (999, 1000, 1234):
+            with self.subTest(count=count):
+                output = card.render_boss([(date(2026, 12, 21), count)])
+                svg = ElementTree.fromstring(output)
+                self.assertEqual(svg.get("class"), "cleared" if count >= 1000 else "fighting")
+                self.assertIn(f"{count:,} contributions since", output)
+                self.assertIn("21 – 27 DEC", output)
+                width = float(svg.find(".//*[@class='hp']/{*}rect").get("width"))
+                self.assertAlmostEqual(width, .52 if count == 999 else 0)
+                self.assertNotIn("<script", output)
+                ids = {node.get("id") for node in svg.iter()}
+                for use in svg.iter("{http://www.w3.org/2000/svg}use"):
+                    self.assertIn(use.get("{http://www.w3.org/1999/xlink}href")[1:], ids)
+
+    def test_ian_reacts_to_today_not_yesterdays_peak(self):
+        photos = set()
+        for count, first, second in [
+            (0, "pout", "confused"),
+            (1, "calm", "side-eye"), (10, "calm", "side-eye"),
+            (11, "smile", "smile"), (30, "smile", "smile"),
+            (31, "proud", "fighter"), (50, "proud", "fighter"),
+            (51, "sleepy", "smirk"), (1200, "sleepy", "smirk"),
+        ]:
+            for day, mood in [(date(2026, 1, 1), first), (date(2026, 1, 2), second)]:
+                with self.subTest(day=day, count=count):
+                    lines = []
+                    activity = [(day - timedelta(days=1), 999), (day, count)]
+                    card.render_activity(lines, lambda *args, **kwargs: None, activity)
+                    svg = ElementTree.fromstring('<svg xmlns:xlink="http://www.w3.org/1999/xlink">'
+                                                  + "".join(lines) + "</svg>")
+                    reaction = svg.find(".//*[@id='ian-reaction']")
+                    self.assertIsNotNone(reaction)
+                    self.assertEqual(reaction.get("data-mood"), mood)
+                    self.assertIn(f"{count:,} TODAY", list(reaction.itertext()))
+                    self.assertEqual(len(reaction.findall(".//image")), 1)
+                    photo = reaction.find(".//image")
+                    self.assertEqual(photo.get("clip-path"), f"url(#ian-{mood})")
+                    photos.add(photo.get("{http://www.w3.org/1999/xlink}href"))
+        self.assertEqual(len(photos), 9)
+
+    def test_original_portraits_reach_activity_panel_edge(self):
+        poses = {mood: pose for _, variants in card.reaction_tiers for mood, pose, _ in variants}
+        for mood, dimensions in [
+            ("confused", (736, 736)), ("side-eye", (1080, 1208)),
+            ("fighter", (736, 736)), ("smirk", (736, 810)),
+        ]:
+            with self.subTest(mood=mood):
+                _, y, scale, width, height = poses[mood]
+                self.assertEqual((width, height), dimensions)
+                # Stop above the subtitle in the orange-haired photo.
+                last_row = 675 if mood == "smirk" else height
+                self.assertGreaterEqual(y + last_row * scale, 1150)
+
     def test_best_streak_counts_across_years_but_not_gaps(self):
         days = {date(2026, 1, 1): 9, date(2025, 12, 31): 1, date(2026, 1, 3): 1,
                 date(2026, 1, 4): 0, date(2026, 1, 5): 1}
@@ -101,6 +171,8 @@ class ProfileTests(unittest.TestCase):
         names = ["MacHooSDK", "lua-aegis", "an-extra-long-project-name"]
         stats["projects"] = [dict(stats["projects"][0], name=name) for name in names]
         svg = ElementTree.fromstring(card.render(source, stats, totals))
+        self.assertEqual(len(svg.findall(".//*[@id='ian-reaction']")), 1)
+        self.assertEqual(svg.find(".//*[@id='ian-reaction']").get("data-mood"), "calm")
         panel = svg.find(".//*[@id='achievements']")
         self.assertEqual(len(panel.findall(".//*[@data-state='unlocked']")), 1)
         self.assertEqual(len(panel.findall(".//*[@data-state='locked']")), 4)

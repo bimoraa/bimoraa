@@ -143,7 +143,7 @@
   <path d="M0 462H216L201 506H0Z" fill="#262631" opacity=".94"/>
   <path d="M221 462H229L214 506H206Z" fill="#ff488f"/>
   <g font-family="Arial,sans-serif" font-weight="bold" font-size="20">
-    <text x="30" y="491" fill="#ff9ac8">05</text>
+    <text x="30" y="491" fill="#ff9ac8">06</text>
     <text x="69" y="491" fill="white" letter-spacing="3">/ UNAGI</text>
   </g>
   <g class="lives" transform="translate(249 474) scale(.75)">

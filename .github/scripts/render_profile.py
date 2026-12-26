@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import subprocess
@@ -5,6 +6,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
+from string import Template
 from xml.etree import ElementTree
 
 
@@ -181,9 +183,71 @@ def render_achievements(lines, label, metrics):
     lines.append("</g>")
 
 
+# Minimum daily count, then poses in rotation. Clips use the original photo coordinates.
+reaction_tiers = [
+    (51, [
+        ("smirk", (799, 695, .68, 736, 810), ("touch grass.", "i’ll wait.")),
+        ("sleepy", (844, 701, .615, 736, 736), ("bro, did u", "even sleep?")),
+    ]),
+    (31, [
+        ("fighter", (811, 685, .64, 736, 736), ("merge conflict?", "square up.")),
+        ("proud", (751, 622, .636, 736, 980), ("yes chef,", "keep cookin’")),
+    ]),
+    (11, [
+        ("smile", (547, 659, .97, 732, 509), ("that's my", "developer!")),
+    ]),
+    (1, [
+        ("side-eye", (824, 689, .385, 1080, 1208), ("all that for", "a typo?")),
+        ("calm", (760, 674, .72, 736, 752), ("ok, i see u", "warming up")),
+    ]),
+    (0, [
+        ("confused", (792, 695, .625, 736, 736), ("where’s the", "green square?")),
+        ("pout", (903, 690, .74, 523, 671), ("did u forget", "about me?")),
+    ]),
+]
+
+
+def reaction_image(mood):
+    photo = Path(__file__).resolve().parents[1] / "reactions" / f"{mood}.png"
+    return base64.b64encode(photo.read_bytes()).decode("ascii")
+
+
+def render_reaction(lines, day, count):
+    # Use the calendar date so scheduled and manual runs agree, including across New Year.
+    variants = next(poses for minimum, poses in reaction_tiers if count >= minimum)
+    mood, pose, message = variants[day.toordinal() % len(variants)]
+    x, y, scale, width, height = pose
+    encoded = reaction_image(mood)
+    lines.extend([
+        f'<g id="ian-reaction" data-mood="{mood}">',
+        f'<title>Ian reacts to {count:,} GitHub contributions today (UTC)</title>',
+        '<g clip-path="url(#portrait)">',
+        f'<g transform="translate({x} {y}) scale({scale})">',
+        f'<image width="{width}" height="{height}" clip-path="url(#ian-{mood})" '
+        f'xlink:href="data:image/png;base64,{encoded}"/>',
+        '</g>',
+    ])
+    if mood not in ("calm", "pout"):
+        lines.append(f'<use xlink:href="#effect-{mood}"/>')
+    lines.extend([
+        '</g>',
+        '<g transform="translate(719 908) rotate(-4 99 48)">',
+        '<g class="reaction" text-anchor="middle">',
+        '<use xlink:href="#ian-bubble"/>',
+        f'<use xlink:href="#mood-{mood}" x="34" y="-12"/>',
+        f'<text x="110" y="2" font-size="16" fill="white">{count:,} TODAY</text>',
+        f'<text x="98" y="43" font-size="22" fill="#282830">{escape(message[0])}</text>',
+        f'<text x="98" y="70" font-size="23" fill="#c61760">{escape(message[1])}</text>',
+        '</g></g>',
+        '<use xlink:href="#activity-overlay"/>',
+        '</g>',
+    ])
+
+
 def render_activity(lines, label, activity):
     colors = ["#d7d7df", "#ffb9d5", "#ff81b4", "#ed4088", "#981451"]
     counts = [count for _, count in activity]
+    render_reaction(lines, *activity[-1])
     # Square-root scaling keeps lighter days visible even with a single large spike.
     peak = max(counts)
     lines.append('<g id="calendar" transform="translate(78 856)">')
@@ -284,6 +348,43 @@ def render_projects(lines, label, projects):
     lines.append("</g>")
 
 
+def render_boss(activity):
+    today = activity[-1][0]
+    monday = today - timedelta(days=today.weekday())
+    sunday = monday + timedelta(days=6)
+    count = sum(amount for day, amount in activity if monday <= day <= today)
+    hp = max(0, 1000 - count)
+    start = monday.strftime("%d" if monday.month == sunday.month else "%d %b")
+    week = f"{start} – {sunday:%d %b}".upper()
+
+    # Right-align the five-pixel glyphs, with half-width spaces.
+    digits = []
+    x = 1
+    for char in reversed(f"{hp} / 1000 HP"):
+        if char == " ":
+            x -= 3
+            continue
+        x -= 6
+        glyph = "slash" if char == "/" else char
+        digits.append(f'<use x="{x}" xlink:href="#digit-{glyph}"/>')
+
+    template = Path(__file__).with_name("weekly-boss.svg.tmpl")
+    output = Template(template.read_text()).substitute(
+        fighter=reaction_image("fighter"),
+        state="cleared" if hp == 0 else "fighting",
+        start=monday.isoformat(),
+        week=week,
+        hp=hp,
+        hp_digits="\n".join(digits),
+        hp_width=f"{hp * 520 / 1000:g}",
+        count=f"{count:,}",
+        count_size=23 if count < 10000 else 19,
+        unit="CONTRIBUTION" if count == 1 else "CONTRIBUTIONS",
+    )
+    ElementTree.fromstring(output)
+    return output
+
+
 def render(source, stats, totals):
     if source.count(marker) != 1:
         raise ValueError("Missing artwork boundary")
@@ -331,4 +432,7 @@ def render(source, stats, totals):
 if __name__ == "__main__":
     today = datetime.now(timezone.utc).date()
     stats, languages = collect(os.environ["GITHUB_REPOSITORY_OWNER"], today)
-    profile.write_text(render(profile.read_text(), stats, languages))
+    artwork = render(profile.read_text(), stats, languages)
+    battle = render_boss(stats["activity"])
+    profile.write_text(artwork)
+    profile.with_name("weekly-boss.svg").write_text(battle)
